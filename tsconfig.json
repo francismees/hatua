@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/design-tokens" },
+    { "path": "./packages/shared-types" },
+    { "path": "./packages/shared-validation" },
+    { "path": "./packages/shared-utils" },
+    { "path": "./packages/ui-guidelines" }
+  ]
+}
+

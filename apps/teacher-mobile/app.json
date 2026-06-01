@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Hatua Teacher",
+    "slug": "hatua-teacher",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "hatua-teacher",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1E3C72"
+      }
+    }
+  }
+}

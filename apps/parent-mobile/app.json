@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Hatua Parent",
+    "slug": "hatua-parent",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "hatua-parent",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1E3C72"
+      }
+    }
+  }
+}

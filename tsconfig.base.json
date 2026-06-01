@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@hatua/design-tokens": ["packages/design-tokens/src/index.ts"],
+      "@hatua/shared-types": ["packages/shared-types/src/index.ts"],
+      "@hatua/shared-validation": ["packages/shared-validation/src/index.ts"],
+      "@hatua/shared-utils": ["packages/shared-utils/src/index.ts"],
+      "@hatua/ui-guidelines": ["packages/ui-guidelines/src/index.ts"]
+    }
+  }
+}
+

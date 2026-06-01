@@ -1,0 +1,23 @@
+{
+  "name": "hatua",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hatua monorepo for parent-school visibility across mobile apps, web dashboards, shared packages, and Supabase infrastructure.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --build",
+    "lint": "echo \"lint not configured yet\"",
+    "test": "echo \"tests not configured yet\""
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
+
