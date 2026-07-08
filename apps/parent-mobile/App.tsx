@@ -1,7 +1,8 @@
 // Hatua Parent App — root state machine, ported from the design prototype (app.jsx)
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { StatusBar, View } from "react-native";
+import { createSessionStore } from "@hatua/shared-utils";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import {
   Poppins_400Regular,
@@ -26,6 +27,10 @@ import { ProfileFullScreen, ProfileSheet } from "./src/screens/profile";
 
 const ONBOARDING_STEPS = 8;
 
+// Onboarding resume (B9): remember how far through setup the parent got, so leaving and
+// returning lands them on the same step instead of the very start.
+const onboardingStore = createSessionStore<{ step: number; done: boolean }>("hatua:onboarding", { step: 0, done: false });
+
 export default function App() {
   const [fontsLoaded] = useFonts({
     Poppins_400Regular,
@@ -33,8 +38,17 @@ export default function App() {
     Poppins_600SemiBold,
     Poppins_700Bold
   });
-  const [state, setState] = useState<AppState>(initialAppState);
+  const [state, setState] = useState<AppState>(() => {
+    const saved = onboardingStore.get();
+    if (saved.done) return { ...initialAppState, phase: "main" };
+    return { ...initialAppState, step: saved.step };
+  });
   const [activeChild, setActiveChild] = useState<ParentChildId>("leo");
+
+  useEffect(() => {
+    if (state.phase === "onboarding") onboardingStore.set({ step: state.step, done: false });
+    else onboardingStore.set({ step: 0, done: true });
+  }, [state.phase, state.step]);
 
   const nav = useMemo<Nav>(
     () => ({

@@ -36,6 +36,7 @@ import { BellButton, HatuaMark, NavHeader, TabScaffold } from "../chrome";
 import { useParentApp } from "../child-context";
 import { NotificationDetail } from "./inbox";
 import { demoMedia } from "@hatua/mobile-ui";
+import { PinnedItems, PermissionMatrix, AdHocPickup, EmergencyContacts } from "./school-extras";
 
 // ─── School hub ───────────────────────────────────────────────────────────────
 function SchoolHub({ nav }: { nav: Nav }) {
@@ -57,6 +58,8 @@ function SchoolHub({ nav }: { nav: Nav }) {
         <BellButton badge />
       </View>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 16 }}>
+        {/* Pinned, time-sensitive items that cannot be missed */}
+        <PinnedItems />
         {/* School identity card */}
         <Card style={{ padding: 16, marginBottom: 12, flexDirection: "row", gap: 14, alignItems: "flex-start" }}>
           <View style={[styles.schoolIcon, { overflow: "hidden", padding: 0 }]}>
@@ -268,10 +271,12 @@ function PickupAuth({ nav }: { nav: Nav }) {
             </View>
           ))}
         </Card>
-        <Btn variant="outline">
+        <Btn variant="outline" style={{ marginBottom: 20 }}>
           <Plus size={18} color={HT.text2} />
           <Text style={{ fontFamily: FONT.semibold, fontSize: 16, color: HT.text2 }}>Add pickup contact</Text>
         </Btn>
+        <AdHocPickup />
+        <EmergencyContacts />
       </ScrollView>
     </TabScaffold>
   );
@@ -353,15 +358,6 @@ function PickupRequest({ nav }: { nav: Nav }) {
 function FamilyPrivacy({ nav }: { nav: Nav }) {
   const app = useParentApp();
   const insets = useSafeAreaInsets();
-  const [shareMilestones, setShareMilestones] = useState(true);
-  const [photoConsent, setPhotoConsent] = useState(false);
-  const [shareUpdates, setShareUpdates] = useState(true);
-  const guardians = app.schoolHub.guardians;
-  const toggles = [
-    { label: "Share Milestones", sub: "Allow extended family to see growth milestones", val: shareMilestones, set: setShareMilestones },
-    { label: "School Photo Consent", sub: "Allow child to appear in group photos on other parents' feeds", val: photoConsent, set: setPhotoConsent },
-    { label: "Share Daily Updates", sub: "Allow co-parents to receive push notifications", val: shareUpdates, set: setShareUpdates }
-  ];
   return (
     <TabScaffold active="school" nav={nav}>
       <View style={{ paddingTop: insets.top, backgroundColor: HT.surface }}>
@@ -390,34 +386,10 @@ function FamilyPrivacy({ nav }: { nav: Nav }) {
             <Text style={{ fontFamily: FONT.semibold, fontSize: 13, color: HT.secondary }}>Add</Text>
           </Pressable>
         </View>
-        <Card style={{ marginBottom: 16 }}>
-          {guardians.map((g, i) => (
-            <View key={g.name} style={[styles.contactRow, i < guardians.length - 1 ? styles.rowBorder : null]}>
-              <Avatar initial={g.initial} size={44} bg={g.primary ? HT.secondary : HT.p100} fg={g.primary ? "#fff" : HT.primary} source={demoMedia(g.avatarKey)} />
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: FONT.bold, fontSize: 15, color: HT.text }}>{g.name}</Text>
-                <Text style={{ fontFamily: FONT.regular, fontSize: 12.5, color: HT.text3 }}>{g.role}</Text>
-              </View>
-              {!g.primary ? <MoreVertical size={18} color={HT.text3} /> : null}
-            </View>
-          ))}
-        </Card>
-        <Text style={{ fontFamily: FONT.bold, fontSize: 17, color: HT.secondary, marginBottom: 12 }}>
-          Permissions & Sharing
+        <Text style={{ fontFamily: FONT.regular, fontSize: 12.5, color: HT.text3, marginBottom: 12, lineHeight: 18 }}>
+          Tap a guardian to set exactly what they can see, do, and change.
         </Text>
-        <Card style={{ marginBottom: 16 }}>
-          {toggles.map((t, i) => (
-            <View key={t.label} style={[styles.contactRow, i < toggles.length - 1 ? styles.rowBorder : null]}>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: FONT.semibold, fontSize: 15, color: HT.text }}>{t.label}</Text>
-                <Text style={{ fontFamily: FONT.regular, fontSize: 12.5, color: HT.text3, marginTop: 3, lineHeight: 17 }}>
-                  {t.sub}
-                </Text>
-              </View>
-              <Toggle on={t.val} onChange={t.set} />
-            </View>
-          ))}
-        </Card>
+        <PermissionMatrix />
         <Pressable onPress={() => nav.goSchool("audit")} style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 4 }}>
           <History size={16} color={HT.text2} />
           <Text style={{ fontFamily: FONT.semibold, fontSize: 14, color: HT.text2 }}>View family audit log</Text>
