@@ -1,27 +1,14 @@
 // Today tab — class pulse: metrics, current activity capture prompt, day plan, queue.
 
-import { Image as RNImage, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
-import {
-  Camera,
-  CheckCircle,
-  ChevronRight,
-  Clock,
-  CloudOff,
-  Edit2,
-  FileText,
-  Image as ImageIcon,
-  RefreshCw,
-  Send,
-  ShieldCheck,
-  Sparkles,
-  type LucideIcon
-} from "lucide-react-native";
-import { FONT, GRADIENT, HT, Card, Chip, SafeguardNote, demoMedia } from "@hatua/mobile-ui";
-import { getTeacherMobile, type TeacherQueueItem } from "@hatua/demo-data";
-import type { TeacherAppState, TeacherNav, TeacherStore } from "../navigation";
-import { BellButton, HatuaMark, NavHeader, TabScaffold } from "../chrome";
+import { Camera, Sparkles } from "lucide-react-native";
+import { FONT, GRADIENT, HT, Card, Chip, SafeguardNote } from "@hatua/mobile-ui";
+import { getTeacherMobile } from "@hatua/demo-data";
+import type { TeacherNav, TeacherStore } from "../navigation";
+import { HatuaMark, TabScaffold } from "../chrome";
+import { EndOfDayCard } from "./end-of-day";
 
 const data = getTeacherMobile();
 
@@ -108,6 +95,8 @@ function TodayHome({ nav, store }: { nav: TeacherNav; store: TeacherStore }) {
             </View>
           ))}
         </Card>
+        {/* End-of-day wrap-up */}
+        <EndOfDayCard store={store} />
         <SafeguardNote center />
       </ScrollView>
     </TabScaffold>

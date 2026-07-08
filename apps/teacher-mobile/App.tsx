@@ -28,6 +28,8 @@ import { DayScreen } from "./src/screens/day";
 import { ClassScreen } from "./src/screens/class";
 import { QueueTab } from "./src/screens/queue";
 import { InboxScreen } from "./src/screens/inbox";
+import { ChildDetailOverlay } from "./src/screens/child-detail";
+import { ComposerOverlay } from "./src/screens/composers";
 
 const data = getTeacherMobile();
 const UNREAD = data.inbox.filter((t) => t.unread).length;
@@ -79,6 +81,18 @@ function AppInner() {
             </View>
           ) : null}
         </Pressable>
+      ) : null}
+
+      {state.childDetailId ? (
+        <View style={StyleSheet.absoluteFill}>
+          <ChildDetailOverlay childId={state.childDetailId} nav={nav} store={store} />
+        </View>
+      ) : null}
+
+      {state.composer ? (
+        <View style={StyleSheet.absoluteFill}>
+          <ComposerOverlay kind={state.composer.kind} childId={state.composer.childId} nav={nav} store={store} />
+        </View>
       ) : null}
 
       {state.inboxOpen ? (

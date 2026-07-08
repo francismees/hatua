@@ -1,4 +1,4 @@
-// Web dashboard content — director + teacher web centre on Jemadel Cuddles;
+// Web dashboard content - director + teacher web centre on Jemadel Cuddles;
 // internal admin sees both schools. Shapes match apps/dashboard-web page expectations.
 
 import { BUMBLEBEES, HERO_CLASS, HERO_SCHOOL, HERO_TEACHER, JEMADEL } from "./schools";
@@ -308,7 +308,7 @@ export const directorReports = {
   conversion: [
     { label: "Trial families", value: "2", detail: "Mwangi (25 days), Bakari (5 days)" },
     { label: "Paid families", value: "2", detail: "Hassan and Temu subscriptions active" },
-    { label: "Pending invite", value: "1", detail: "John family — code BARA26" }
+    { label: "Pending invite", value: "1", detail: "John family, code BARA26" }
   ]
 };
 
@@ -472,14 +472,14 @@ export const internalBilling = {
     .filter(({ family }) => family.guardians.length > 0)
     .map(({ school, family }) => ({
       family: family.name,
-      guardian: family.guardians[0]?.name ?? "—",
+      guardian: family.guardians[0]?.name ?? "Not set",
       school: school.name,
       status: family.subscription.status,
       amount: tzs(family.subscription.amountTzs),
       nextBilling:
         family.subscription.status === "trial"
           ? `Trial · ${family.subscription.trialDaysLeft} days left`
-          : family.subscription.nextBillingDate ?? "—",
+          : family.subscription.nextBillingDate ?? "Not set",
       supportState:
         family.subscription.status === "active"
           ? "Paid"
@@ -502,13 +502,13 @@ export const internalFamilies = allFamilies
     const child = school.children.find((c) => c.familyId === family.id);
     return {
       family: family.name,
-      guardian: family.guardians[0]?.name ?? "—",
-      childContext: `${child?.name ?? "—"} · ${school.name}`,
+      guardian: family.guardians[0]?.name ?? "Not set",
+      childContext: `${child?.name ?? "Not set"} · ${school.name}`,
       billing:
         family.subscription.status === "trial"
           ? `Trial · ${family.subscription.trialDaysLeft} days left`
-          : `Active · ${family.subscription.paymentMethod?.provider ?? "—"}`,
-      boundary: "Billing support only — no child Feed browsing from internal admin"
+          : `Active · ${family.subscription.paymentMethod?.provider ?? "Not set"}`,
+      boundary: "Billing support only. No child Feed browsing from internal admin"
     };
   });
 
@@ -552,7 +552,7 @@ export const internalSettings = [
 
 export const internalOverview = {
   schools: [
-    { name: JEMADEL.name, location: JEMADEL.location, families: JEMADEL.families.length, status: "Pilot — launch focus" },
+    { name: JEMADEL.name, location: JEMADEL.location, families: JEMADEL.families.length, status: "Pilot: launch focus" },
     { name: BUMBLEBEES.name, location: BUMBLEBEES.location, families: BUMBLEBEES.families.length, status: "Pilot" }
   ],
   metrics: {

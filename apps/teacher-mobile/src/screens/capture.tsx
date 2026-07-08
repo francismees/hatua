@@ -13,12 +13,28 @@ import {
   ScanLine,
   Send,
   ShieldCheck,
+  Sparkles,
+  Users,
   type LucideIcon
 } from "lucide-react-native";
-import { FONT, HT, Avatar, Btn, Card } from "@hatua/mobile-ui";
+import { FONT, HT, Avatar, Btn, Card, Watermarked } from "@hatua/mobile-ui";
 import { getTeacherMobile, type CaptureKind, type TeacherQueueItem } from "@hatua/demo-data";
+import { suggestCategory } from "@hatua/shared-utils";
+import type { CaptureTrack } from "../store/types";
 import type { TeacherNav, TeacherStore } from "../navigation";
 import { TabHeader, TabScaffold } from "../chrome";
+import { CameraCapture } from "../capture/camera-view";
+
+const CATEGORY_LABELS: Record<string, string> = {
+  numeracy_and_reasoning: "Numeracy and reasoning",
+  language_and_literacy: "Language and literacy",
+  creative_expression: "Creative expression",
+  motor_skills: "Motor skills",
+  kindness: "Kindness",
+  emotional_regulation: "Emotional regulation",
+  hygiene_and_self_care: "Hygiene and self care",
+  general_observation: "General observation"
+};
 
 const data = getTeacherMobile();
 
@@ -46,36 +62,77 @@ export function CaptureScreen({ nav, store }: { nav: TeacherNav; store: TeacherS
   const [kind, setKind] = useState<CaptureKind>("photo");
   const [title, setTitle] = useState("");
   const [note, setNote] = useState("");
-  const [track, setTrack] = useState<TeacherQueueItem["track"]>("Hourly queue");
+  const [track, setTrack] = useState<CaptureTrack>("Hourly queue");
   const [saved, setSaved] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState<null | "photo" | "scan">(null);
+  const [photoDataUrl, setPhotoDataUrl] = useState<string | undefined>(undefined);
+  const [suggested, setSuggested] = useState<string | null>(null);
 
   const toggleChild = (id: string) => {
     setSelectedChildren((prev) => (prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]));
     setSaved(false);
   };
 
+  const tagAllPresent = () => {
+    const present = data.roster.filter((c) => store.attendance[c.id] === "present").map((c) => c.id);
+    setSelectedChildren(present.length > 0 ? present : data.roster.map((c) => c.id));
+    setSaved(false);
+  };
+
+  const pickKind = (next: CaptureKind) => {
+    setKind(next);
+    setSaved(false);
+    if (next === "photo") setCameraOpen("photo");
+    else if (next === "work_scan") setCameraOpen("scan");
+  };
+
+  const runSuggestion = async () => {
+    const result = await suggestCategory(`${title} ${note}`);
+    setSuggested(result);
+  };
+
   const canSave = selectedChildren.length > 0 && title.trim().length > 0;
 
   const save = () => {
     if (!canSave) return;
-    const names = data.roster.filter((c) => selectedChildren.includes(c.id)).map((c) => c.name);
-    store.addQueueItem({
-      id: `queue-new-${store.queue.length + 1}`,
-      childNames: names,
+    const chosen = data.roster.filter((c) => selectedChildren.includes(c.id));
+    const category = suggested
+      ? CATEGORY_LABELS[suggested] ?? "Classroom moment"
+      : track === "Direct message"
+        ? "Wellbeing"
+        : "Classroom moment";
+    store.addCapture({
+      childIds: selectedChildren,
+      childNames: chosen.map((c) => c.name),
       title: title.trim(),
       kind,
-      category: track === "Direct message" ? "Wellbeing" : "Classroom moment",
+      category,
       track,
-      status: "queued_for_sync",
-      capturedAt: "Now",
-      note: note.trim() || "Captured in class."
+      note: note.trim() || "Captured in class.",
+      mediaDataUrl: photoDataUrl
     });
     setSelectedChildren([]);
     setTitle("");
     setNote("");
     setTrack("Hourly queue");
+    setPhotoDataUrl(undefined);
+    setSuggested(null);
     setSaved(true);
   };
+
+  if (cameraOpen) {
+    return (
+      <CameraCapture
+        mode={cameraOpen}
+        schoolName={data.school.name}
+        onClose={() => setCameraOpen(null)}
+        onCaptured={(uri) => {
+          setPhotoDataUrl(uri);
+          setCameraOpen(null);
+        }}
+      />
+    );
+  }
 
   return (
     <TabScaffold active="capture" nav={nav}>
@@ -98,7 +155,22 @@ export function CaptureScreen({ nav, store }: { nav: TeacherNav; store: TeacherS
           </View>
         ) : null}
 
-        <Text style={styles.label}>Who is this about?</Text>
+        {photoDataUrl ? (
+          <Watermarked
+            source={{ uri: photoDataUrl }}
+            style={{ width: "100%", height: 190, borderRadius: 14, marginBottom: 16 }}
+            label={data.school.name}
+            timestamp="Just now"
+          />
+        ) : null}
+
+        <View style={styles.rowBetween}>
+          <Text style={styles.label}>Who is this about?</Text>
+          <Pressable onPress={tagAllPresent} style={styles.groupBtn}>
+            <Users size={14} color={HT.secondary} />
+            <Text style={{ fontFamily: FONT.semibold, fontSize: 12.5, color: HT.secondary }}>Group activity</Text>
+          </Pressable>
+        </View>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 20 }}>
           {data.roster.map((child) => {
             const on = selectedChildren.includes(child.id);
@@ -124,7 +196,7 @@ export function CaptureScreen({ nav, store }: { nav: TeacherNav; store: TeacherS
             const on = kind === k.key;
             const Icon = k.icon;
             return (
-              <Pressable key={k.key} onPress={() => setKind(k.key)} style={[styles.kindBtn, on ? styles.kindBtnOn : null]}>
+              <Pressable key={k.key} onPress={() => pickKind(k.key)} style={[styles.kindBtn, on ? styles.kindBtnOn : null]}>
                 <Icon size={22} color={on ? HT.secondary : HT.text3} strokeWidth={on ? 2.4 : 2} />
                 <Text style={{ fontFamily: FONT.semibold, fontSize: 11, color: on ? HT.secondary : HT.text3, textAlign: "center" }}>
                   {k.label}
@@ -160,6 +232,13 @@ export function CaptureScreen({ nav, store }: { nav: TeacherNav; store: TeacherS
             style={[styles.input, { minHeight: 92, textAlignVertical: "top" }]}
           />
         </View>
+
+        <Pressable onPress={runSuggestion} style={styles.suggestChip}>
+          <Sparkles size={13} color={HT.secondary} />
+          <Text style={{ fontFamily: FONT.semibold, fontSize: 12, color: HT.secondary }}>
+            {suggested ? `Category: ${CATEGORY_LABELS[suggested] ?? suggested}` : "Hatua: suggest a category"}
+          </Text>
+        </Pressable>
 
         <Text style={styles.label}>Where should it go?</Text>
         <Card style={{ marginBottom: 14 }}>
@@ -211,6 +290,32 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: HT.text,
     marginBottom: 10
+  },
+  rowBetween: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between"
+  },
+  groupBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    backgroundColor: HT.s50,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    marginBottom: 10
+  },
+  suggestChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    alignSelf: "flex-start",
+    backgroundColor: HT.s50,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    marginBottom: 20
   },
   childPill: {
     flexDirection: "row",

@@ -1,9 +1,9 @@
-// Canonical demo world — single source of truth for every Hatua surface.
+// Canonical demo world - single source of truth for every Hatua surface.
 //
 // Two schools:
-//   1. Jemadel Cuddles  — the hero school (first prospective client); richest data.
+//   1. Jemadel Cuddles  - the hero school (first prospective client); richest data.
 //      Every mobile-app flow and the director/teacher dashboards centre on it.
-//   2. Bumblebees Nursery — second school (mirrors the Supabase pilot seed);
+//   2. Bumblebees Nursery - second school (mirrors the Supabase pilot seed);
 //      proves multi-tenancy on the internal admin surface.
 
 export interface DemoStaff {
@@ -70,7 +70,7 @@ export interface DemoSchool {
   families: DemoFamily[];
 }
 
-// ─── Jemadel Cuddles — hero school ────────────────────────────────────────────
+// ─── Jemadel Cuddles - hero school ────────────────────────────────────────────
 
 export const JEMADEL: DemoSchool = {
   id: "school-jemadel",
@@ -263,7 +263,7 @@ export const JEMADEL: DemoSchool = {
   ]
 };
 
-// ─── Bumblebees Nursery — second school (mirrors the Supabase pilot seed) ─────
+// ─── Bumblebees Nursery - second school (mirrors the Supabase pilot seed) ─────
 
 export const BUMBLEBEES: DemoSchool = {
   id: "00000000-0000-4000-8000-000000000001",

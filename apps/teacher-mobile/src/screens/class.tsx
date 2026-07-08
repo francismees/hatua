@@ -2,7 +2,7 @@
 
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Car, Image as ImageIcon } from "lucide-react-native";
+import { Car, ChevronRight, Image as ImageIcon } from "lucide-react-native";
 import { FONT, HT, Avatar, Card, Chip, demoMedia } from "@hatua/mobile-ui";
 import { getTeacherMobile, type AttendanceStatus } from "@hatua/demo-data";
 import type { TeacherNav, TeacherStore } from "../navigation";
@@ -37,22 +37,24 @@ export function ClassScreen({ nav, store }: { nav: TeacherNav; store: TeacherSto
         {data.roster.map((child) => {
           const status = store.attendance[child.id] ?? "not_marked";
           const chip = STATUS_CHIP[status];
+          const zero = child.contentToday === 0;
           return (
-            <Card key={child.id} style={{ padding: 16 }}>
+            <Card key={child.id} onPress={() => nav.openChildDetail(child.id)} style={{ padding: 16 }}>
               <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
                 <Avatar initial={child.initial} size={44} bg={HT.p100} fg={HT.primary} source={demoMedia(child.avatarKey)} />
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontFamily: FONT.bold, fontSize: 16, color: HT.text }}>{child.name}</Text>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 3 }}>
-                    <ImageIcon size={13} color={HT.text3} />
-                    <Text style={{ fontFamily: FONT.regular, fontSize: 12.5, color: HT.text3 }}>
-                      {child.contentToday} item{child.contentToday === 1 ? "" : "s"} today
+                    <ImageIcon size={13} color={zero ? HT.warning : HT.text3} />
+                    <Text style={{ fontFamily: FONT.regular, fontSize: 12.5, color: zero ? HT.warning : HT.text3 }}>
+                      {zero ? "No moments captured yet" : `${child.contentToday} item${child.contentToday === 1 ? "" : "s"} today`}
                     </Text>
                   </View>
                 </View>
                 <Chip variant={chip.variant} small>
                   {chip.label}
                 </Chip>
+                <ChevronRight size={18} color={HT.text3} />
               </View>
               {child.pickupNote ? (
                 <View style={styles.pickupNote}>

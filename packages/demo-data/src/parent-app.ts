@@ -1,4 +1,4 @@
-// Parent mobile app content — Sarah Mwangi's view of Leo's day at Jemadel Cuddles.
+// Parent mobile app content - Sarah Mwangi's view of Leo's day at Jemadel Cuddles.
 
 import { HERO_CHILD, HERO_CLASS, HERO_FAMILY, HERO_PARENT, HERO_SCHOOL, HERO_TEACHER, JEMADEL } from "./schools";
 
@@ -189,17 +189,17 @@ export const parentApp = {
         thumbKey: "child-objects/jemadel-obj-leo-tower/slide-04",
         chip: "Creative Play",
         title: `${childFirst} built a tall tower today!`,
-        body: "He showed great focus and patience while balancing the blocks. A wonderful moment of fine motor skill development — he counted each layer as he went.",
+        body: "He showed great focus and patience while balancing the blocks. A wonderful moment of fine motor skill development. He counted each layer as he went.",
         teacher: teacherShort,
         teacherInitial: HERO_TEACHER.initial,
         teacherAvatarKey: "avatars/jemadel-staff-sarah",
         classLabel: `${teacherShort} · ${HERO_CLASS.name} Class`,
         postedAt: "Today, 10:30 AM",
         slides: [
-          { mediaKey: "child-objects/jemadel-obj-leo-tower/slide-01", caption: "One block at a time — building the base." },
+          { mediaKey: "child-objects/jemadel-obj-leo-tower/slide-01", caption: "One block at a time, building the base." },
           { mediaKey: "child-objects/jemadel-obj-leo-tower/slide-02", caption: "Total focus. He counted every layer as he went." },
-          { mediaKey: "child-objects/jemadel-obj-leo-tower/slide-03", caption: "The tower stands — almost as tall as Leo!" },
-          { mediaKey: "child-objects/jemadel-obj-leo-tower/slide-04", caption: "So proud — a big fine-motor milestone." }
+          { mediaKey: "child-objects/jemadel-obj-leo-tower/slide-03", caption: "The tower stands, almost as tall as Leo!" },
+          { mediaKey: "child-objects/jemadel-obj-leo-tower/slide-04", caption: "So proud, a big fine-motor milestone." }
         ]
       },
       {
@@ -209,7 +209,7 @@ export const parentApp = {
         thumbKey: "child-objects/jemadel-obj-leo-garden/cover",
         chip: "Outdoor Play",
         title: "Morning in the garden",
-        body: `${childFirst} watered the bean seedlings and counted six new leaves all by himself. Gentle hands and careful counting — our little gardener.`,
+        body: `${childFirst} watered the bean seedlings and counted six new leaves all by himself. Gentle hands and careful counting, our little gardener.`,
         teacher: assistantShort,
         teacherInitial: "N",
         teacherAvatarKey: "avatars/jemadel-staff-beatrice",
@@ -217,7 +217,7 @@ export const parentApp = {
         postedAt: "Yesterday, 10:42 AM",
         slides: [
           { mediaKey: "child-objects/jemadel-obj-leo-garden/cover", caption: "Watering the bean seedlings with Zawadi." },
-          { mediaKey: "child-objects/jemadel-obj-letter-tracing/cover", caption: "Then writing practice — tracing the letter L." }
+          { mediaKey: "child-objects/jemadel-obj-letter-tracing/cover", caption: "Then writing practice, tracing the letter L." }
         ]
       },
       {
@@ -234,7 +234,7 @@ export const parentApp = {
         classLabel: `${teacherShort} · ${HERO_CLASS.name} Class`,
         postedAt: "Monday, 9:15 AM",
         slides: [
-          { mediaKey: "child-objects/jemadel-obj-circle-time/cover", caption: "Story time — the clever hare." },
+          { mediaKey: "child-objects/jemadel-obj-circle-time/cover", caption: "Story time, the clever hare." },
           { mediaKey: "child-objects/jemadel-obj-blocks-corner/cover", caption: "Then straight to the construction corner." }
         ]
       }
@@ -250,7 +250,7 @@ export const parentApp = {
       activity: "Building blocks",
       classLabel: `${teacherShort} · ${HERO_CLASS.name} Class`,
       postedAt: "Today, 10:30 AM",
-      body: "He showed great focus and patience while balancing the blocks. A wonderful moment of fine motor skill development — he counted each layer as he went."
+      body: "He showed great focus and patience while balancing the blocks. A wonderful moment of fine motor skill development. He counted each layer as he went."
     } as ParentHeroStory,
     earlier: [
       {
@@ -425,15 +425,15 @@ export const parentApp = {
       quickReplies: ["Ask about today's nap", "Request schedule", "Running late", "All good, thanks!"]
     },
     announcementDetail: {
-      title: "Wear Yellow Day — Tomorrow",
+      title: "Wear Yellow Day: Tomorrow",
       postedAt: "Today · 8:30 AM",
-      body: `Dear ${HERO_CLASS.name} families,\n\nTomorrow is our special "Wear Yellow Day" as part of our sunshine and warmth theme week. We'd love all the children to come in something bright and sunny.\n\nDon't worry if yellow isn't in the wardrobe — any warm colour is very welcome. We'll be doing sunshine-themed art and songs throughout the day.`,
+      body: `Dear ${HERO_CLASS.name} families,\n\nTomorrow is our special "Wear Yellow Day" as part of our sunshine and warmth theme week. We'd love all the children to come in something bright and sunny.\n\nDon't worry if yellow isn't in the wardrobe, any warm colour is very welcome. We'll be doing sunshine-themed art and songs throughout the day.`,
       footer: `${HERO_SCHOOL.name} · ${teacherShort}, Class Teacher`
     },
     incident: {
       title: "Minor fall during outdoor play",
       reportedAt: `Today · 11:15 AM · ${teacherShort}`,
-      body: `${childFirst} had a small trip during outdoor play at approximately 11:00 AM. He scraped his left knee on the paving. First aid was applied — the area was cleaned and a small plaster was put in place.\n\n${childFirst} settled quickly and rejoined his friends within a few minutes. He is comfortable and in good spirits. No further medical attention is required, but please check the area this evening.`,
+      body: `${childFirst} had a small trip during outdoor play at approximately 11:00 AM. He scraped his left knee on the paving. First aid was applied. The area was cleaned and a small plaster was put in place.\n\n${childFirst} settled quickly and rejoined his friends within a few minutes. He is comfortable and in good spirits. No further medical attention is required, but please check the area this evening.`,
       reportedBy: teacherShort,
       severity: "Minor"
     }
@@ -441,13 +441,13 @@ export const parentApp = {
   schoolHub: {
     announcements: [
       {
-        title: "Wear Yellow Day — Tomorrow",
+        title: "Wear Yellow Day: Tomorrow",
         date: "Today",
         preview: 'Tomorrow is our special "Wear Yellow Day" as part of our sunshine theme week.',
         unread: true
       },
       {
-        title: "Parent Meeting — 28 October",
+        title: "Parent Meeting: 28 October",
         date: "Monday",
         preview: `We warmly invite all ${HERO_CLASS.name} parents to join us for our mid-term catch-up.`
       },
@@ -457,7 +457,7 @@ export const parentApp = {
         preview: "Term ends Friday 8 November. Term 2 begins Monday 13 January 2027."
       },
       {
-        title: "New fire drill — 20 October",
+        title: "New fire drill: 20 October",
         date: "Oct 8",
         preview: "We will be conducting our routine fire drill on Monday 20 October at 10:00 AM."
       }
@@ -467,7 +467,7 @@ export const parentApp = {
       { date: "22 Oct", day: "Wed", title: "Wear Yellow Day", type: "fun" },
       { date: "28 Oct", day: "Tue", title: "Parent Mid-Term Meeting", type: "meeting" },
       { date: "8 Nov", day: "Fri", title: "Last day of Term 1", type: "term" },
-      { date: "11 Nov", day: "Mon", title: "School closed — Remembrance", type: "holiday" },
+      { date: "11 Nov", day: "Mon", title: "School closed: Remembrance", type: "holiday" },
       { date: "13 Jan", day: "Mon", title: "First day of Term 2", type: "term" }
     ] as ParentScheduleEvent[],
     pickupContacts: [
@@ -530,7 +530,7 @@ const mayaFeed = {
       thumbKey: "child-objects/jemadel-obj-blocks-corner/cover",
       chip: "Sensory Play",
       title: "Maya explored the texture table today!",
-      body: "She squished the play dough, patted the dry beans, and told us the cotton was \"soft soft\" — two words together, all on her own.",
+      body: "She squished the play dough, patted the dry beans, and told us the cotton was \"soft soft\", two words together, all on her own.",
       teacher: assistantShort,
       teacherInitial: "N",
       teacherAvatarKey: "avatars/jemadel-staff-beatrice",
@@ -587,7 +587,7 @@ const mayaFeed = {
     activity: "Sensory play",
     classLabel: `${assistantShort} · Sunbeams Class`,
     postedAt: "Today, 11:15 AM",
-    body: "She squished the play dough, patted the dry beans, and told us the cotton was \"soft soft\" — two words together, all on her own. A lovely burst of language during sensory time."
+    body: "She squished the play dough, patted the dry beans, and told us the cotton was \"soft soft\", two words together, all on her own. A lovely burst of language during sensory time."
   } as ParentHeroStory,
   earlier: [
     {
@@ -610,7 +610,7 @@ const mayaFeed = {
       teacherInitial: "N",
       time: "9:30 AM",
       activity: "Snack time",
-      text: "Maya held her cup with both hands and finished her mango pieces using the little fork — no help needed today."
+      text: "Maya held her cup with both hands and finished her mango pieces using the little fork, no help needed today."
     }
   ] as ParentFeedCard[]
 };
@@ -618,7 +618,7 @@ const mayaFeed = {
 const mayaGrowth = {
   highlight: {
     title: "Finding Her Words",
-    body: "Maya has started joining two words together this week — \"more juice\", \"soft soft\", \"Maya do\". Her little sentences are arriving right on time and full of personality!",
+    body: "Maya has started joining two words together this week: \"more juice\", \"soft soft\", \"Maya do\". Her little sentences are arriving right on time and full of personality!",
     observedBy: `Observed by ${assistantShort}`,
     period: "Oct 12–16"
   },
@@ -675,7 +675,7 @@ const mayaGrowth = {
     date: "October 14, 2026",
     teacher: assistantShort,
     teacherInitial: "N",
-    note: "During snack time Maya lifted her cup and said \"more juice\" — clear as a bell. She spent the rest of the morning trying out new pairs: \"soft soft\", \"Maya do\". We celebrated every one with her."
+    note: "During snack time Maya lifted her cup and said \"more juice\", clear as a bell. She spent the rest of the morning trying out new pairs: \"soft soft\", \"Maya do\". We celebrated every one with her."
   },
   devAreaDetail: {
     title: "Early Language",
@@ -684,7 +684,7 @@ const mayaGrowth = {
     focus: "Two-word phrases and naming",
     milestonesThisTerm: 2,
     observations: [
-      { date: "Oct 14", note: "Said \"more juice\" — her first two-word sentence.", teacher: assistantShort },
+      { date: "Oct 14", note: "Said \"more juice\", her first two-word sentence.", teacher: assistantShort },
       { date: "Oct 9", note: "Named five animals in the picture book.", teacher: assistantShort },
       { date: "Oct 2", note: "Waved and said \"bye bye teacher\" at pickup.", teacher: assistantShort },
       { date: "Sep 25", note: "Pointed and named \"ball\" and \"cup\" unprompted.", teacher: assistantShort }

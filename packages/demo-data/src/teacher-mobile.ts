@@ -1,4 +1,4 @@
-// Teacher mobile app content — Ms. Sarah's (Sarah Komba) day with the Sunflowers class
+// Teacher mobile app content - Ms. Sarah's (Sarah Komba) day with the Sunflowers class
 // at Jemadel Cuddles. Coherent with the parent app: what she queues/publishes here is
 // exactly what Sarah Mwangi sees in Leo's feed.
 
@@ -164,7 +164,7 @@ export const teacherMobile = {
       track: "Publish to Feed",
       status: "published",
       capturedAt: "10:30",
-      note: "Great focus and patience balancing the blocks — counted each layer as he went."
+      note: "Great focus and patience balancing the blocks. He counted each layer as he went."
     },
     {
       id: "queue-amani-story",
@@ -192,7 +192,7 @@ export const teacherMobile = {
     {
       id: "queue-imani-note",
       childNames: ["Imani Temu"],
-      title: "Quiet morning — settled after drop-off",
+      title: "Quiet morning, settled after drop-off",
       kind: "text",
       category: "Wellbeing",
       track: "Direct message",

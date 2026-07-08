@@ -157,7 +157,20 @@ export function TeacherStoreProvider({ children }: { children: ReactNode }) {
       },
 
       endOfDay: state.endOfDay,
-      publishEndOfDay: (text) => dispatch({ type: "eod/publish", text })
+      publishEndOfDay: (text) => {
+        dispatch({ type: "eod/publish", text });
+        const storyId = nextId("eod");
+        bus.publish({
+          type: "story_published",
+          storyId,
+          childIds: stateRef.current.queue.flatMap((q) => q.childIds),
+          title: "Today at Sunflowers",
+          kind: "text",
+          note: text,
+          category: "Daily summary",
+          media: undefined
+        });
+      }
     };
   }, [state, bus]);
 
