@@ -41,7 +41,7 @@ export default async function AddChildPage() {
         </div>
 
         <div className="mt-6 rounded-[var(--dashboard-control-radius)] bg-[#EEF5F8] p-4 text-[13px] leading-6 text-[#1E3C72]">
-          <strong>No payment during setup:</strong> parents get 15 days of full access before Hatua asks for subscription payment.
+          <strong>No payment during setup:</strong> parents get 30 days of full access before Hatua asks for subscription payment.
         </div>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">

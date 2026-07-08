@@ -188,11 +188,11 @@ export async function addChildAction(formData: FormData) {
   if (childError || !child) throw childError ?? new Error("Could not create child.");
   const childId = (child as unknown as { id: string }).id;
 
-  const trialEndDate = addDays(new Date(), 15);
+  const trialEndDate = addDays(new Date(), 30);
   const { error: subscriptionError } = await supabase.from("subscriptions").insert({
     family_id: familyId,
     tier: "one_child",
-    monthly_amount_tzs: 18000,
+    monthly_amount_tzs: 25000,
     next_billing_date: toDateInputValue(trialEndDate),
     status: "trial"
   });

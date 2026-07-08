@@ -29,7 +29,7 @@ export default async function DirectorFamiliesPage() {
           <div>
             <h2 className="text-[15px] font-semibold text-[#14233D]">Children and parent invitations</h2>
             <p className="mt-1 text-[13px] text-[#4B5F7A]">
-              Parent activation is the final setup step before the school can validate the Feed and 15-day trial loop.
+              Parent activation is the final setup step before the school can validate the Feed and 30-day trial loop.
             </p>
           </div>
           <Link href="/director/families/add-child" className="hatua-focus rounded-[var(--dashboard-control-radius)] bg-[#3B93B0] px-4 py-2 text-center text-[13px] font-semibold text-white transition hover:bg-[#2D7691]">
@@ -60,7 +60,7 @@ export default async function DirectorFamiliesPage() {
                   {family.subscriptionStatus === "active"
                     ? "Subscription active"
                     : family.subscriptionStatus === "trial"
-                      ? "15-day trial"
+                      ? "30-day trial"
                       : "Payment pending"}
                 </StatusBadge>
               </div>

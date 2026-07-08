@@ -23,6 +23,9 @@
     "web": {
       "output": "single",
       "bundler": "metro"
-    }
+    },
+    "plugins": [
+      "expo-audio"
+    ]
   }
 }
