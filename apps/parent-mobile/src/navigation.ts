@@ -1,9 +1,10 @@
 // App navigation state machine — mirrors the design prototype's app.jsx
 
-export type Tab = "feed" | "growth" | "inbox" | "school";
+export type Tab = "feed" | "growth" | "gallery" | "inbox" | "school";
 export type FeedScreen = "home" | "story";
 export type FeedState = "loaded" | "empty" | "loading" | "offline";
 export type GrowthScreen = "overview" | "milestone" | "devarea" | "milestones";
+export type GalleryScreen = "child" | "class";
 export type InboxScreen = "home" | "thread" | "notification" | "incident" | "empty";
 export type SchoolScreen =
   | "hub"
@@ -24,6 +25,7 @@ export interface AppState {
   feedScreen: FeedScreen;
   feedState: FeedState;
   growthScreen: GrowthScreen;
+  galleryScreen: GalleryScreen;
   inboxScreen: InboxScreen;
   schoolScreen: SchoolScreen;
   profileOpen: boolean;
@@ -39,6 +41,7 @@ export const initialAppState: AppState = {
   feedScreen: "home",
   feedState: "loaded",
   growthScreen: "overview",
+  galleryScreen: "child",
   inboxScreen: "home",
   schoolScreen: "hub",
   profileOpen: false,
@@ -55,6 +58,7 @@ export interface Nav {
   goFeed: (screen: FeedScreen) => void;
   openStory: (storyId: string) => void;
   goGrowth: (screen: GrowthScreen) => void;
+  goGallery: (screen: GalleryScreen) => void;
   goInbox: (screen: InboxScreen) => void;
   goSchool: (screen: SchoolScreen) => void;
   openProfile: () => void;

@@ -15,9 +15,11 @@ import { HT } from "./src/theme";
 import { initialAppState, type AppState, type Nav, type Tab } from "./src/navigation";
 import { ChildContext } from "./src/child-context";
 import { ChildSwitcher } from "./src/child-switcher";
+import { ParentStoreProvider } from "./src/store";
 import { OnboardingScreen } from "./src/screens/onboarding";
 import { FeedScreen } from "./src/screens/feed";
 import { GrowthScreen } from "./src/screens/growth";
+import { GalleryScreen } from "./src/screens/gallery";
 import { InboxScreen } from "./src/screens/inbox";
 import { SchoolScreen } from "./src/screens/school";
 import { ProfileFullScreen, ProfileSheet } from "./src/screens/profile";
@@ -50,12 +52,14 @@ export default function App() {
           childSwitcherOpen: false,
           feedScreen: "home",
           growthScreen: "overview",
+          galleryScreen: "child",
           inboxScreen: "home",
           schoolScreen: "hub"
         })),
       goFeed: (screen) => setState((s) => ({ ...s, feedScreen: screen })),
       openStory: (storyId) => setState((s) => ({ ...s, tab: "feed", feedScreen: "story", activeStoryId: storyId })),
       goGrowth: (screen) => setState((s) => ({ ...s, growthScreen: screen })),
+      goGallery: (screen) => setState((s) => ({ ...s, tab: "gallery", galleryScreen: screen, profileOpen: false })),
       goInbox: (screen) => setState((s) => ({ ...s, inboxScreen: screen, tab: "inbox", profileOpen: false })),
       goSchool: (screen) => setState((s) => ({ ...s, schoolScreen: screen, tab: "school", profileOpen: false })),
       openProfile: () => setState((s) => ({ ...s, profileOpen: true, profileScreen: "main", childSwitcherOpen: false })),
@@ -70,6 +74,7 @@ export default function App() {
 
   const renderTab = useCallback(() => {
     if (state.tab === "growth") return <GrowthScreen state={state} nav={nav} />;
+    if (state.tab === "gallery") return <GalleryScreen state={state} nav={nav} />;
     if (state.tab === "inbox") return <InboxScreen state={state} nav={nav} />;
     if (state.tab === "school") return <SchoolScreen state={state} nav={nav} />;
     return <FeedScreen state={state} nav={nav} />;
@@ -84,6 +89,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <ChildContext.Provider value={activeChild}>
+        <ParentStoreProvider>
         <StatusBar barStyle={darkChrome ? "light-content" : "dark-content"} />
         {state.phase === "onboarding" ? (
           <OnboardingScreen step={state.step} nav={nav} />
@@ -96,6 +102,7 @@ export default function App() {
             {state.childSwitcherOpen ? <ChildSwitcher nav={nav} /> : null}
           </View>
         )}
+        </ParentStoreProvider>
       </ChildContext.Provider>
     </SafeAreaProvider>
   );

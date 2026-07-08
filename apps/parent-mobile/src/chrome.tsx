@@ -1,7 +1,7 @@
 // Parent-app chrome — shared design system bound to the parent tab set.
 
 import type { ReactNode } from "react";
-import { Home, Inbox, School, Sprout } from "lucide-react-native";
+import { Home, Images, Inbox, School, Sprout } from "lucide-react-native";
 import {
   BellButton,
   BottomNav as SharedBottomNav,
@@ -21,6 +21,7 @@ export { BellButton, FeedHeader, HatuaButterfly, HatuaLockup, HatuaMark, NavHead
 export const PARENT_TABS: TabDef<Tab>[] = [
   { key: "feed", label: "Feed", icon: Home },
   { key: "growth", label: "Growth", icon: Sprout },
+  { key: "gallery", label: "Gallery", icon: Images },
   { key: "inbox", label: "Inbox", icon: Inbox },
   { key: "school", label: "School", icon: School }
 ];
