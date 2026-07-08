@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
-import { CheckCheck, ChevronLeft, Paperclip, Send, ShieldCheck } from "lucide-react-native";
+import { CheckCheck, ChevronLeft, Paperclip, Send, ShieldCheck, X } from "lucide-react-native";
 import { FONT, GRADIENT, HT, SHADOW_CARD, Avatar, demoMedia } from "@hatua/mobile-ui";
 import { getTeacherMobile } from "@hatua/demo-data";
 import type { TeacherAppState, TeacherNav } from "../navigation";
@@ -16,9 +16,12 @@ const data = getTeacherMobile();
 function InboxHome({ nav }: { nav: TeacherNav }) {
   const insets = useSafeAreaInsets();
   return (
-    <TabScaffold active="inbox" nav={nav} unreadInbox={0}>
-      <View style={{ paddingTop: insets.top, backgroundColor: HT.surface }}>
-        <TabHeader title="Inbox" />
+    <View style={{ flex: 1, backgroundColor: HT.canvas }}>
+      <View style={[styles.overlayHeader, { paddingTop: insets.top + 8 }]}>
+        <Text style={{ fontFamily: FONT.bold, fontSize: 19, color: HT.text }}>Inbox</Text>
+        <Pressable onPress={nav.closeInbox} accessibilityLabel="Close inbox" style={styles.closeBtn}>
+          <X size={18} color={HT.text2} />
+        </Pressable>
       </View>
       <ScrollView style={{ flex: 1 }}>
         <View style={styles.safeBanner}>
@@ -68,7 +71,7 @@ function InboxHome({ nav }: { nav: TeacherNav }) {
           </Pressable>
         ))}
       </ScrollView>
-    </TabScaffold>
+    </View>
   );
 }
 
@@ -159,6 +162,24 @@ export function InboxScreen({ state, nav }: { state: TeacherAppState; nav: Teach
 }
 
 const styles = StyleSheet.create({
+  overlayHeader: {
+    backgroundColor: HT.surface,
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: HT.border,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between"
+  },
+  closeBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: HT.p50,
+    alignItems: "center",
+    justifyContent: "center"
+  },
   safeBanner: {
     backgroundColor: HT.s50,
     borderBottomWidth: 1,

@@ -35,7 +35,7 @@ const TRACKS: { key: TeacherQueueItem["track"]; label: string; sub: string; icon
   {
     key: "Direct message",
     label: "Direct message",
-    sub: "Private to guardians — required for incidents, health, and behaviour",
+    sub: "Private to guardians. Required for incidents, health, and behaviour",
     icon: ShieldCheck
   }
 ];
@@ -92,7 +92,7 @@ export function CaptureScreen({ nav, store }: { nav: TeacherNav; store: TeacherS
                 It will sync and enter the hourly review window automatically.
               </Text>
             </View>
-            <Pressable onPress={() => nav.goToday("queue")}>
+            <Pressable onPress={() => nav.setTab("queue")}>
               <Text style={{ fontFamily: FONT.semibold, fontSize: 13, color: HT.secondary }}>View</Text>
             </Pressable>
           </View>
@@ -190,7 +190,7 @@ export function CaptureScreen({ nav, store }: { nav: TeacherNav; store: TeacherS
         <View style={styles.boundary}>
           <ShieldCheck size={16} color={HT.s700} style={{ marginTop: 1 }} />
           <Text style={{ fontFamily: FONT.regular, fontSize: 12.5, color: HT.s700, lineHeight: 18, flex: 1 }}>
-            Incidents, health and behaviour concerns must use Direct message — they never appear in the Feed.
+            Incidents, health and behaviour concerns must use Direct message. They never appear in the Feed.
           </Text>
         </View>
 

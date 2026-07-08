@@ -29,16 +29,16 @@ const data = getTeacherMobile();
 function TodayHome({ nav, store }: { nav: TeacherNav; store: TeacherStore }) {
   const insets = useSafeAreaInsets();
   const marked = Object.values(store.attendance).filter((s) => s !== "not_marked").length;
-  const queuedCount = store.queue.filter((q) => q.status === "queued" || q.status === "queued_for_sync").length;
+  const queuedCount = store.queue.filter((q) => q.status !== "published").length;
   const publishedCount = store.queue.filter((q) => q.status === "published").length;
   const offlineCount = store.queue.filter((q) => q.status === "queued_for_sync").length;
   const current = data.activities.find((a) => a.status === "current") ?? data.activities[0];
 
   const metrics: { label: string; value: string; sub: string; onPress?: () => void }[] = [
     { label: "Attendance", value: `${marked}/${data.roster.length}`, sub: "children marked", onPress: () => nav.setTab("class") },
-    { label: "Queue", value: String(queuedCount), sub: "awaiting review", onPress: () => nav.goToday("queue") },
-    { label: "Published", value: String(publishedCount), sub: "in parent Feeds today", onPress: () => nav.goToday("queue") },
-    { label: "Offline", value: String(offlineCount), sub: "waiting to sync", onPress: () => nav.goToday("queue") }
+    { label: "Queue", value: String(queuedCount), sub: "awaiting review", onPress: () => nav.setTab("queue") },
+    { label: "Published", value: String(publishedCount), sub: "in parent Feeds today", onPress: () => nav.setTab("queue") },
+    { label: "Offline", value: String(offlineCount), sub: "waiting to sync", onPress: () => nav.setTab("queue") }
   ];
 
   return (
@@ -55,7 +55,7 @@ function TodayHome({ nav, store }: { nav: TeacherNav; store: TeacherStore }) {
             </Text>
           </View>
         </View>
-        <BellButton badge />
+        <View style={{ width: 40 }} />
       </View>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 28 }}>
         {/* Metrics grid */}
@@ -114,97 +114,7 @@ function TodayHome({ nav, store }: { nav: TeacherNav; store: TeacherStore }) {
   );
 }
 
-// ─── Queue (sub-screen of Today) ─────────────────────────────────────────────
-const QUEUE_STATUS: Record<
-  TeacherQueueItem["status"],
-  { icon: LucideIcon; color: string; bg: string; label: string }
-> = {
-  local_draft: { icon: Edit2, color: HT.text3, bg: HT.p50, label: "Draft on device" },
-  queued_for_sync: { icon: RefreshCw, color: HT.warning, bg: HT.warningBg, label: "Waiting to sync" },
-  queued: { icon: Clock, color: HT.secondary, bg: HT.s50, label: "In hourly queue" },
-  published: { icon: CheckCircle, color: HT.success, bg: HT.successBg, label: "Published to Feed" }
-};
-
-const KIND_ICON: Record<TeacherQueueItem["kind"], LucideIcon> = {
-  photo: ImageIcon,
-  text: FileText,
-  work_scan: FileText,
-  voice: FileText
-};
-
-function QueueScreen({ nav, store }: { nav: TeacherNav; store: TeacherStore }) {
-  const insets = useSafeAreaInsets();
-  const offline = store.queue.some((q) => q.status === "queued_for_sync");
-  return (
-    <TabScaffold active="today" nav={nav}>
-      <View style={{ paddingTop: insets.top, backgroundColor: HT.surface }}>
-        <NavHeader title="Capture queue" onBack={() => nav.goToday("home")} />
-      </View>
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 28 }}>
-        {offline ? (
-          <View style={styles.offlineBanner}>
-            <CloudOff size={18} color={HT.primary} style={{ marginTop: 1 }} />
-            <Text style={{ fontFamily: FONT.regular, fontSize: 13, color: HT.text2, lineHeight: 18, flex: 1 }}>
-              Items captured offline are safe on this device and will sync automatically when you reconnect.
-            </Text>
-          </View>
-        ) : null}
-        <View style={{ gap: 10 }}>
-          {store.queue.map((item) => {
-            const status = QUEUE_STATUS[item.status];
-            const StatusIcon = status.icon;
-            const Kind = KIND_ICON[item.kind];
-            return (
-              <Card key={item.id} style={{ padding: 16 }}>
-                <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
-                  {demoMedia(item.mediaKey) ? (
-                    <View style={[styles.kindIcon, { overflow: "hidden" }]}>
-                      <RNImage source={demoMedia(item.mediaKey)!} style={{ width: 42, height: 42 }} resizeMode="cover" />
-                    </View>
-                  ) : (
-                    <View style={styles.kindIcon}>
-                      <Kind size={20} color={HT.secondary} />
-                    </View>
-                  )}
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ fontFamily: FONT.bold, fontSize: 15, color: HT.text, lineHeight: 19 }}>
-                      {item.title}
-                    </Text>
-                    <Text style={{ fontFamily: FONT.regular, fontSize: 12.5, color: HT.text3, marginTop: 2 }}>
-                      {item.childNames.join(", ")} · {item.capturedAt}
-                    </Text>
-                  </View>
-                </View>
-                <Text style={{ fontFamily: FONT.regular, fontSize: 13.5, color: HT.text2, lineHeight: 19, marginTop: 10 }}>
-                  {item.note}
-                </Text>
-                <View style={{ flexDirection: "row", gap: 8, marginTop: 12, alignItems: "center", flexWrap: "wrap" }}>
-                  <Chip small>{item.category}</Chip>
-                  <Chip variant="primary" small>
-                    {item.track}
-                  </Chip>
-                  <View style={[styles.statusPill, { backgroundColor: status.bg }]}>
-                    <StatusIcon size={12} color={status.color} />
-                    <Text style={{ fontFamily: FONT.semibold, fontSize: 11, color: status.color }}>{status.label}</Text>
-                  </View>
-                </View>
-              </Card>
-            );
-          })}
-        </View>
-        <View style={{ marginTop: 16, flexDirection: "row", alignItems: "center", gap: 6, justifyContent: "center" }}>
-          <ShieldCheck size={14} color={HT.text3} />
-          <Text style={{ fontFamily: FONT.medium, fontSize: 12, color: HT.text3 }}>
-            Sensitive items go to Direct message — never the Feed
-          </Text>
-        </View>
-      </ScrollView>
-    </TabScaffold>
-  );
-}
-
-export function TodayScreen({ state, nav, store }: { state: TeacherAppState; nav: TeacherNav; store: TeacherStore }) {
-  if (state.todayScreen === "queue") return <QueueScreen nav={nav} store={store} />;
+export function TodayScreen({ nav, store }: { nav: TeacherNav; store: TeacherStore }) {
   return <TodayHome nav={nav} store={store} />;
 }
 

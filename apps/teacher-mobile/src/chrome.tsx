@@ -1,7 +1,8 @@
-// Teacher-app chrome — shared design system bound to the teacher tab set.
+// Teacher-app chrome — shared design system bound to the five-point teacher tab set.
+// Inbox is no longer a bottom tab: it is a persistent floating button (see App.tsx).
 
 import type { ReactNode } from "react";
-import { Camera, Home, Inbox, Users } from "lucide-react-native";
+import { Calendar, Camera, Home, Layers, Users } from "lucide-react-native";
 import {
   BellButton,
   BottomNav as SharedBottomNav,
@@ -19,15 +20,15 @@ export { BellButton, HatuaLockup, HatuaMark, NavHeader, TabHeader };
 export const TEACHER_TABS: TabDef<Tab>[] = [
   { key: "today", label: "Today", icon: Home },
   { key: "capture", label: "Capture", icon: Camera },
+  { key: "day", label: "Day", icon: Calendar },
   { key: "class", label: "Class", icon: Users },
-  { key: "inbox", label: "Inbox", icon: Inbox }
+  { key: "queue", label: "Queue", icon: Layers }
 ];
 
 export function TabScaffold({
   children,
   active,
-  nav,
-  unreadInbox = 2
+  nav
 }: {
   children: ReactNode;
   active: Tab;
@@ -35,7 +36,7 @@ export function TabScaffold({
   unreadInbox?: number;
 }) {
   return (
-    <SharedTabScaffold tabs={TEACHER_TABS} active={active} onChange={nav.setTab} badges={{ inbox: unreadInbox > 0 }}>
+    <SharedTabScaffold tabs={TEACHER_TABS} active={active} onChange={nav.setTab}>
       {children}
     </SharedTabScaffold>
   );
