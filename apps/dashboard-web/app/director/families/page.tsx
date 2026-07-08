@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MessageCircle, ShieldCheck, UserRoundPlus, Users } from "lucide-react";
 import { MetricCard } from "../../../components/metric-card";
 import { StatusBadge } from "../../../components/status-badge";
+import { BulkEnrol } from "../../../components/live/bulk-enrol";
 import { getDirectorFamilies } from "../../../lib/director-data";
 import { resendParentInvitationAction } from "../actions";
 
@@ -32,9 +33,12 @@ export default async function DirectorFamiliesPage() {
               Parent activation is the final setup step before the school can validate the Feed and 30-day trial loop.
             </p>
           </div>
-          <Link href="/director/families/add-child" className="hatua-focus rounded-[var(--dashboard-control-radius)] bg-[#3B93B0] px-4 py-2 text-center text-[13px] font-semibold text-white transition hover:bg-[#2D7691]">
-            Add child
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <BulkEnrol />
+            <Link href="/director/families/add-child" className="hatua-focus rounded-[var(--dashboard-control-radius)] bg-[#3B93B0] px-4 py-2 text-center text-[13px] font-semibold text-white transition hover:bg-[#2D7691]">
+              Add child
+            </Link>
+          </div>
         </div>
         <div className="divide-y divide-[#D9E4EA]">
           {families.map((family) => (

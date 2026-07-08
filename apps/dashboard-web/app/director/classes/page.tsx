@@ -1,12 +1,17 @@
 import { BookOpen, Clock, Users } from "lucide-react";
 import { MetricCard } from "../../../components/metric-card";
 import { StatusBadge } from "../../../components/status-badge";
+import { ClassDetailPanel } from "../../../components/live/class-detail";
 import { getDirectorClasses } from "../../../lib/director-data";
+import { getClassDetail, type ClassDetail } from "@hatua/demo-data";
 
 export default async function DirectorClassesPage() {
   const classes = await getDirectorClasses();
   const totalChildren = classes.reduce((sum, classItem) => sum + classItem.enrolledChildren, 0);
   const queuedItems = classes.reduce((sum, classItem) => sum + classItem.queuedItems, 0);
+  const classDetails = classes
+    .map((c) => getClassDetail(c.id))
+    .filter((c): c is ClassDetail => c != null);
 
   return (
     <div className="space-y-4">
@@ -70,6 +75,8 @@ export default async function DirectorClassesPage() {
           ))}
         </div>
       </section>
+
+      <ClassDetailPanel classes={classDetails} />
     </div>
   );
 }

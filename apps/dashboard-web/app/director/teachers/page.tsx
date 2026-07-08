@@ -2,11 +2,18 @@ import Link from "next/link";
 import { Mail, UserPlus, Users } from "lucide-react";
 import { MetricCard } from "../../../components/metric-card";
 import { StatusBadge } from "../../../components/status-badge";
+import { TeacherDetail } from "../../../components/live/teacher-detail";
 import { getDirectorTeachers } from "../../../lib/director-data";
+import { getTeacherPerformance, type TeacherPerformance } from "@hatua/demo-data";
 
 export default async function DirectorTeachersPage() {
   const teachers = await getDirectorTeachers();
   const activeTeachers = teachers.filter((teacher) => teacher.activation === "active").length;
+  const performance: Record<string, TeacherPerformance> = {};
+  for (const t of teachers) {
+    const perf = getTeacherPerformance(t.id);
+    if (perf) performance[t.id] = perf;
+  }
 
   return (
     <div className="space-y-4">
@@ -62,6 +69,8 @@ export default async function DirectorTeachersPage() {
           </table>
         </div>
       </section>
+
+      <TeacherDetail teachers={teachers} performance={performance} />
     </div>
   );
 }
