@@ -11,4 +11,5 @@ export * from "./parent-app";
 export * from "./parent-extras";
 export * from "./teacher-mobile";
 export * from "./dashboard";
+export * from "./dashboard-extras";
 export * from "./live-bus";

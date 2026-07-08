@@ -160,3 +160,22 @@ body {
   line-height: 1.5;
 }
 
+
+/* Print stylesheet: strip the dashboard chrome so reports export cleanly to PDF. */
+@media print {
+  .dashboard-sidebar,
+  .dashboard-workspace-header {
+    display: none !important;
+  }
+  .dashboard-workspace,
+  .dashboard-workspace-scroll,
+  .dashboard-page-container {
+    overflow: visible !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
