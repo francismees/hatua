@@ -21,7 +21,8 @@ import type { AppState, Nav } from "../navigation";
 import { Avatar, Card, Chip, NurseryPhoto, ProgressBar } from "../ui";
 import { NavHeader, TabHeader, TabScaffold } from "../chrome";
 import { demoMedia } from "@hatua/mobile-ui";
-import { useParentApp } from "../child-context";
+import { useParentApp, useActiveChild } from "../child-context";
+import { GapAndActions, DomainTrends, Portfolio, HomeworkSection } from "./growth-extras";
 
 const devAreaIcons: Record<string, LucideIcon> = {
   language: MessageCircle,
@@ -39,6 +40,7 @@ const milestoneIcons: Record<string, LucideIcon> = {
 // ─── Overview ─────────────────────────────────────────────────────────────────
 function GrowthOverview({ nav }: { nav: Nav }) {
   const app = useParentApp();
+  const childId = useActiveChild();
   const insets = useSafeAreaInsets();
   const devAreas = app.growth.devAreas;
   const milestones = app.growth.recentMilestones;
@@ -69,7 +71,9 @@ function GrowthOverview({ nav }: { nav: Nav }) {
             </LinearGradient>
           </Pressable>
         </View>
-        <View style={{ paddingHorizontal: 20 }}>
+        <GapAndActions childId={childId} />
+        <DomainTrends childId={childId} />
+        <View style={{ paddingHorizontal: 20, paddingTop: 20 }}>
           <View style={styles.sectionRow}>
             <Text style={styles.sectionTitleTight}>Development Areas</Text>
             <Pressable onPress={() => nav.goGrowth("milestones")}>
@@ -133,6 +137,9 @@ function GrowthOverview({ nav }: { nav: Nav }) {
             })}
           </View>
         </View>
+        <Portfolio childId={childId} />
+        <HomeworkSection childId={childId} />
+        <View style={{ height: 20 }} />
       </ScrollView>
     </TabScaffold>
   );

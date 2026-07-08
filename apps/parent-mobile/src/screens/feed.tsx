@@ -23,6 +23,7 @@ import { Attribution, Avatar, Card, Chip, NurseryPhoto, SafeguardNote, Skel, Sto
 import { BellButton, FeedHeader, TabScaffold } from "../chrome";
 import { demoMedia } from "@hatua/mobile-ui";
 import { useParentApp } from "../child-context";
+import { ScheduleStrip, LiveStories, HomeworkCard, ClassGalleryEntry } from "./feed-extras";
 
 // ─── Feed home — loaded ───────────────────────────────────────────────────────
 function FeedHomeLoaded({ nav }: { nav: Nav }) {
@@ -47,6 +48,9 @@ function FeedHomeLoaded({ nav }: { nav: Nav }) {
             />
           ))}
         </ScrollView>
+        <ScheduleStrip nav={nav} />
+        <LiveStories />
+        <HomeworkCard nav={nav} />
         <View style={{ paddingHorizontal: 20 }}>
           <Text style={styles.sectionTitle}>Today's Story</Text>
           <Card onPress={() => nav.openStory(stories[0].id)} style={{ marginBottom: 8 }}>
@@ -109,6 +113,7 @@ function FeedHomeLoaded({ nav }: { nav: Nav }) {
             ))}
           </View>
         </View>
+        <ClassGalleryEntry nav={nav} />
         <View style={{ paddingHorizontal: 20, paddingBottom: 28 }}>
           <SafeguardNote center />
         </View>

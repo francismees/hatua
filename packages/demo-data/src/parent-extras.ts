@@ -342,3 +342,31 @@ export const permissionSlip: PermissionSlip = {
 export function getPermissionSlip(): PermissionSlip {
   return permissionSlip;
 }
+
+// ─── Day schedule (fallback for the Feed schedule strip) ─────────────────────────
+// The strip prefers the teacher's published plan from the live bus; this seed keeps the strip
+// alive in a standalone parent demo where the bus has no lesson_plan_published event yet.
+export interface ScheduleBlock {
+  time: string;
+  title: string;
+  focus: string;
+  state: "done" | "now" | "next" | "upcoming";
+}
+
+const SUNFLOWERS_SCHEDULE: ScheduleBlock[] = [
+  { time: "08:30", title: "Morning circle", focus: "Language and confidence", state: "done" },
+  { time: "10:00", title: "Building blocks studio", focus: "Fine motor and reasoning", state: "now" },
+  { time: "11:30", title: "Garden watering", focus: "Nature and counting", state: "next" },
+  { time: "14:00", title: "Afternoon story", focus: "Listening and recall", state: "upcoming" }
+];
+
+const SUNBEAMS_SCHEDULE: ScheduleBlock[] = [
+  { time: "09:00", title: "Sensory tray play", focus: "Touch and words", state: "done" },
+  { time: "10:15", title: "Music and movement", focus: "Rhythm and joy", state: "now" },
+  { time: "11:30", title: "Snack and self-feeding", focus: "Independence", state: "next" },
+  { time: "13:30", title: "Nap and quiet time", focus: "Rest", state: "upcoming" }
+];
+
+export function getDaySchedule(childId: ParentChildId = "leo"): ScheduleBlock[] {
+  return childId === "maya" ? SUNBEAMS_SCHEDULE : SUNFLOWERS_SCHEDULE;
+}
