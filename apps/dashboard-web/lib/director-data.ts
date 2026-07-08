@@ -142,6 +142,10 @@ interface RawInvitation {
 
 const pilotSchoolId = "00000000-0000-4000-8000-000000000001";
 
+// Demo mode (default): serve the coherent Jemadel Cuddles world from @hatua/demo-data
+// on every surface. Set HATUA_DEMO_MODE=live to query Supabase instead (beta path).
+const useLiveData = () => process.env.HATUA_DEMO_MODE === "live" && isSupabaseServiceRoleConfigured();
+
 function roleLabel(role: string): TeacherSummary["role"] {
   if (role === "director") return "Director";
   if (role === "lead_teacher") return "Lead Teacher";
@@ -149,7 +153,7 @@ function roleLabel(role: string): TeacherSummary["role"] {
 }
 
 async function fetchSchoolSummary(): Promise<SchoolSummary> {
-  if (!isSupabaseServiceRoleConfigured()) return seedSchool;
+  if (!useLiveData()) return seedSchool;
 
   const supabase = createSupabaseServiceRoleClient();
   const { data: school, error: schoolError } = await supabase
@@ -184,7 +188,7 @@ async function fetchSchoolSummary(): Promise<SchoolSummary> {
 }
 
 export async function getDirectorOverview(): Promise<DirectorOverview> {
-  if (!isSupabaseServiceRoleConfigured()) return seedOverview;
+  if (!useLiveData()) return seedOverview;
 
   const [school, classes, families] = await Promise.all([
     fetchSchoolSummary(),
@@ -228,7 +232,7 @@ export async function getDirectorOverview(): Promise<DirectorOverview> {
 }
 
 export async function getDirectorClasses(): Promise<ClassSummary[]> {
-  if (!isSupabaseServiceRoleConfigured()) return seedClasses;
+  if (!useLiveData()) return seedClasses;
 
   const supabase = createSupabaseServiceRoleClient();
   const { data: classes, error } = await supabase
@@ -289,7 +293,7 @@ export async function getClassOptionsAsync(): Promise<Array<{ label: string; val
 }
 
 export async function getDirectorTeachers(): Promise<TeacherSummary[]> {
-  if (!isSupabaseServiceRoleConfigured()) return seedTeachers;
+  if (!useLiveData()) return seedTeachers;
 
   const supabase = createSupabaseServiceRoleClient();
   const { data: staff, error } = await supabase
@@ -328,7 +332,7 @@ export async function getDirectorTeachers(): Promise<TeacherSummary[]> {
 }
 
 export async function getDirectorFamilies(): Promise<ChildFamilySummary[]> {
-  if (!isSupabaseServiceRoleConfigured()) return seedFamilies;
+  if (!useLiveData()) return seedFamilies;
 
   const supabase = createSupabaseServiceRoleClient();
   const { data: children, error } = await supabase

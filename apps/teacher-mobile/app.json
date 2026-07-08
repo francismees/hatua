@@ -6,7 +6,9 @@
     "orientation": "portrait",
     "scheme": "hatua-teacher",
     "userInterfaceStyle": "light",
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false
     },
@@ -14,6 +16,13 @@
       "adaptiveIcon": {
         "backgroundColor": "#1E3C72"
       }
+    },
+    "experiments": {
+      "baseUrl": "/teacher-app"
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro"
     }
   }
 }

@@ -1,14 +1,25 @@
+// The Hatua "H" — a butterfly in flight (glyph from the brand logo).
+const BUTTERFLY_PATH =
+  "M189.3,186.57c-.31,20.72,2.49,52.49,11.99,71.34,2.34,4.67,5.14,8.88,8.26,12.62,11.06,13.55,27.41,21.81,52.02,26.95l8.72,1.87,4.67-7.63c21.65-36.45,16.35-63.39-1.4-84.73-11.21-13.39-27.1-23.83-43.92-33.02,16.82-9.03,32.71-19.63,43.92-33.02,17.76-21.34,23.05-48.28,1.4-84.57l-4.67-7.79-8.72,1.87c-24.61,5.14-40.96,13.39-52.02,26.95-3.12,3.74-5.92,7.94-8.26,12.62-9.5,19-12.3,50.78-11.99,71.34h-30.68c.31-20.56-2.49-52.33-11.99-71.34-2.34-4.67-5.14-8.88-8.26-12.62-11.06-13.55-27.41-21.81-52.02-26.95l-8.72-1.87-4.67,7.79c-21.65,36.29-16.35,63.24,1.4,84.57,11.21,13.39,27.1,23.99,43.92,33.02-16.82,9.19-32.71,19.63-43.92,33.02-17.76,21.34-23.05,48.28-1.4,84.73l4.67,7.63,8.72-1.87c24.61-5.14,40.96-13.39,52.02-26.95,3.12-3.74,5.92-7.94,8.26-12.62,9.5-18.85,12.3-50.62,11.99-71.34h30.68ZM214.69,173.96c0-7.32,0-14.17.16-20.56.78-23.36,2.96-40.34,9.03-52.18,5.76-11.53,16.2-19,33.8-23.99,9.66,20.72,6.23,35.82-3.58,47.66-23.36,28.19-26.79,4.98-26.79,49.06s3.43,21.03,26.79,49.06c9.81,11.84,13.24,27.1,3.58,47.66-17.6-4.98-28.04-12.3-33.8-23.99-6.07-11.84-8.26-28.81-9.03-52.18-.16-6.39-.16-13.24-.16-20.56ZM133.07,153.4c.16,6.39.16,13.24.16,20.56s0,14.17-.16,20.56c-.78,23.36-2.96,40.34-9.03,52.18-5.76,11.68-16.2,19-33.8,23.99-9.66-20.56-6.23-35.82,3.58-47.66,23.36-28.04,26.79-4.98,26.79-49.06s-3.43-20.87-26.79-49.06c-9.81-11.84-13.24-26.95-3.58-47.66,17.6,4.98,28.04,12.46,33.8,23.99,6.07,11.84,8.26,28.81,9.03,52.18Z";
+
+export function HatuaButterfly({ size = 24, color = "#fff" }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="60 40 240 270" aria-hidden="true">
+      <path d={BUTTERFLY_PATH} fill={color} />
+    </svg>
+  );
+}
+
 export function HatuaLogo({ label = "Hatua" }: { label?: string }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#1E3C72_0%,#3B93B0_100%)] text-sm font-bold text-white">
-        H
+    <div className="flex items-center gap-2.5">
+      <div className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[linear-gradient(135deg,#1E3C72_0%,#3B93B0_100%)]">
+        <HatuaButterfly size={21} />
       </div>
       <div>
-        <div className="text-sm font-semibold text-[#14233D]">{label}</div>
-        <div className="text-xs text-[#4B5F7A]">School life, clearly held</div>
+        <div className="text-[13px] font-semibold leading-tight text-[#14233D]">{label}</div>
+        <div className="text-[11px] leading-tight text-[#4B5F7A]">School life, clearly held</div>
       </div>
     </div>
   );
 }
-

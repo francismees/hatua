@@ -1,10 +1,10 @@
 import { DashboardShell } from "../../components/dashboard-shell";
-import { directorNav, pilotSchool } from "../../lib/mock-data";
+import { pilotSchool } from "../../lib/mock-data";
 
 export default function DirectorLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <DashboardShell
-      navItems={directorNav}
+      navRole="director"
       roleLabel="Director dashboard"
       contextLabel={`${pilotSchool.name} · ${pilotSchool.location}`}
     >
@@ -12,4 +12,3 @@ export default function DirectorLayout({ children }: Readonly<{ children: React.
     </DashboardShell>
   );
 }
-

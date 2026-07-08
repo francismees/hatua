@@ -12,12 +12,12 @@ export function ActionCard({
   href: string;
 }) {
   return (
-    <article className="rounded-lg border border-[#D9E4EA] bg-white p-5 shadow-sm">
-      <h3 className="font-semibold text-[#14233D]">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-[#4B5F7A]">{body}</p>
+    <article className="rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white p-4 shadow-sm">
+      <h3 className="text-[13.5px] font-semibold text-[#14233D]">{title}</h3>
+      <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[#4B5F7A]">{body}</p>
       <Link
         href={href}
-        className="hatua-focus mt-5 inline-flex rounded-md bg-[#1E3C72] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#18325F]"
+        className="hatua-focus mt-3.5 inline-flex rounded-[var(--dashboard-control-radius)] bg-[#3B93B0] px-3.5 py-1.5 text-[12.5px] font-semibold text-white transition hover:bg-[#2D7691]"
       >
         {action}
       </Link>

@@ -10,27 +10,27 @@ export default async function DirectorPage() {
   const { school } = overview;
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-lg border border-[#D9E4EA] bg-white p-6 shadow-sm">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+    <div className="space-y-4">
+      <section className="rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white p-5 shadow-sm">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl">
-            <div className="text-sm font-semibold uppercase tracking-wide text-[#3B93B0]">Launch readiness</div>
-            <h2 className="mt-2 text-2xl font-semibold text-[#14233D]">
+            <div className="text-[11px] font-semibold uppercase tracking-wide text-[#3B93B0]">Launch readiness</div>
+            <h2 className="mt-1.5 text-[19px] font-semibold text-[#14233D]">
               {school.name.split(" ")[0]} is almost ready for its first parent cohort.
             </h2>
-            <p className="mt-3 leading-7 text-[#4B5F7A]">
+            <p className="mt-2 text-[13px] leading-[1.5] text-[#4B5F7A]">
               The school profile, class, teachers, children, and trial subscription records are seeded. The remaining launch-critical action is parent activation.
             </p>
           </div>
-          <div className="rounded-lg bg-[#F7DBBC] p-4 text-[#1E3C72]">
-            <div className="text-sm font-semibold">Pilot target</div>
-            <div className="mt-1 text-3xl font-bold">{school.familyCount} families</div>
-            <div className="mt-1 text-sm">Validate invite → Feed → trial conversion</div>
+          <div className="rounded-[10px] bg-[#F7DBBC] p-3.5 text-[#1E3C72]">
+            <div className="text-[12px] font-semibold">Pilot target</div>
+            <div className="mt-0.5 text-[22px] font-bold leading-none">{school.familyCount} families</div>
+            <div className="mt-1 text-[12px]">Validate invite → Feed → trial conversion</div>
           </div>
         </div>
       </section>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Content posted today"
           value={school.contentPostedToday}
@@ -43,7 +43,7 @@ export default async function DirectorPage() {
           detail="Seed placeholder for director health view"
           icon={Heart}
         />
-        <MetricCard label="Attendance today" value={school.attendanceToday} detail="Two Bumblebees children marked" icon={Users} />
+        <MetricCard label="Attendance today" value={school.attendanceToday} detail="Across Sunflowers and Sunbeams" icon={Users} />
         <MetricCard
           label="Active subscriptions"
           value={school.activeSubscriptions}
@@ -52,12 +52,12 @@ export default async function DirectorPage() {
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.35fr_0.9fr]">
+      <div className="grid gap-4 xl:grid-cols-[1.35fr_0.9fr]">
         <SetupChecklist items={overview.setupItems} />
         <AttentionList items={overview.attentionItems} />
       </div>
 
-      <section className="grid gap-4 lg:grid-cols-3">
+      <section className="grid gap-3 lg:grid-cols-3">
         {overview.launchCards.map((card) => (
           <ActionCard key={card.title} {...card} />
         ))}

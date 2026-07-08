@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hatua — Build Status Gallery</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #eef5f8; color: #14233d; line-height: 1.5;
+    padding: 32px 20px 80px;
+  }
+  header { max-width: 1100px; margin: 0 auto 28px; }
+  h1 { font-size: 26px; letter-spacing: -0.02em; }
+  .sub { color: #4b5f7a; margin-top: 6px; font-size: 14px; }
+  .legend { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+  .tag { padding: 3px 9px; border-radius: 999px; font-weight: 600; }
+  .ok { background: #e7f4ee; color: #237a57; }
+  .mock { background: #fbf0df; color: #8a5a12; }
+  .no { background: #f8e7e2; color: #b42318; }
+  nav { max-width: 1100px; margin: 0 auto 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a {
+    font-size: 13px; font-weight: 600; text-decoration: none; color: #1e3c72;
+    background: #fff; border: 1px solid #d9e4ea; border-radius: 999px; padding: 6px 14px;
+  }
+  section { max-width: 1100px; margin: 0 auto 40px; }
+  h2 {
+    font-size: 18px; margin: 28px 0 4px; padding-bottom: 8px;
+    border-bottom: 2px solid #3b93b0; display: inline-block;
+  }
+  .desc { color: #4b5f7a; font-size: 13.5px; margin: 8px 0 18px; max-width: 720px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .grid.phone { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  figure {
+    background: #fff; border: 1px solid #d9e4ea; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(20,35,61,.04), 0 10px 24px rgba(20,35,61,.05);
+  }
+  figure img { width: 100%; display: block; border-bottom: 1px solid #eef2f7; cursor: zoom-in; }
+  figcaption { padding: 10px 14px; font-size: 13px; font-weight: 600; }
+  figcaption small { display: block; font-weight: 400; color: #6b7a93; margin-top: 2px; }
+  /* lightbox */
+  #lb { position: fixed; inset: 0; background: rgba(10,20,48,.88); display: none;
+        align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; z-index: 50; }
+  #lb img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🦋 Hatua — Build Status Gallery</h1>
+  <p class="sub">Full-resolution captures of the live local build · Jemadel Cuddles demo world · click any image to zoom</p>
+  <div class="legend">
+    <span class="tag ok">✅ Working (interactive on demo data)</span>
+    <span class="tag mock">🟡 Mocked (real-looking demo data, no backend)</span>
+    <span class="tag no">🔴 Not built</span>
+  </div>
+</header>
+<nav>
+  <a href="#director">Director dashboard</a>
+  <a href="#teacherweb">Teacher web</a>
+  <a href="#internal">Internal admin</a>
+  <a href="#parent">Parent app</a>
+  <a href="#teacherapp">Teacher app</a>
+</nav>
+
+<section id="director">
+  <h2>Web · Director dashboard</h2>
+  <p class="desc">The school command centre. Launch-readiness overview, classes, teachers, families, safeguarding, communications, reports, settings. <span class="tag mock">🟡 Mocked</span></p>
+  <div class="grid">
+    <figure><img src="web/landing.png"><figcaption>Landing / entry<small>Five entry points, no auth gate</small></figcaption></figure>
+    <figure><img src="web/director-overview.png"><figcaption>Overview — launch readiness<small>Hero, KPIs, setup checklist, attention panel</small></figcaption></figure>
+    <figure><img src="web/director-classes.png"><figcaption>Classes<small>Sunflowers & Sunbeams cards</small></figcaption></figure>
+    <figure><img src="web/director-teachers.png"><figcaption>Teachers<small>Staff table + turquoise Invite CTA</small></figcaption></figure>
+    <figure><img src="web/director-teachers-invite.png"><figcaption>Invite teacher (form)<small>Stubbed submit</small></figcaption></figure>
+    <figure><img src="web/director-families.png"><figcaption>Children & Families<small>Roster, subscriptions, invite codes</small></figcaption></figure>
+    <figure><img src="web/director-families-add.png"><figcaption>Add child (form)<small>Stubbed submit</small></figcaption></figure>
+    <figure><img src="web/director-safeguarding.png"><figcaption>Safeguarding<small>Incident / pickup queue</small></figcaption></figure>
+    <figure><img src="web/director-communications.png"><figcaption>Communications<small>Announcements, delivery metrics</small></figcaption></figure>
+    <figure><img src="web/director-reports.png"><figcaption>Reports<small>Coverage + trial→paid conversion</small></figcaption></figure>
+    <figure><img src="web/director-settings.png"><figcaption>Settings<small>Profile, policy, launch controls</small></figcaption></figure>
+  </div>
+</section>
+
+<section id="teacherweb">
+  <h2>Web · Teacher dashboard</h2>
+  <p class="desc">Seated planning counterpart to the capture phone. <span class="tag mock">🟡 Mocked</span></p>
+  <div class="grid">
+    <figure><img src="web/teacher-today.png"><figcaption>Today</figcaption></figure>
+    <figure><img src="web/teacher-lesson-plans.png"><figcaption>Lesson plans</figcaption></figure>
+    <figure><img src="web/teacher-class.png"><figcaption>Class roster</figcaption></figure>
+    <figure><img src="web/teacher-inbox.png"><figcaption>Inbox</figcaption></figure>
+    <figure><img src="web/teacher-content.png"><figcaption>Content</figcaption></figure>
+    <figure><img src="web/teacher-reports.png"><figcaption>Reports</figcaption></figure>
+  </div>
+</section>
+
+<section id="internal">
+  <h2>Web · Internal admin</h2>
+  <p class="desc">Hatua staff — parent-subscription billing & support only. Shows both schools (multi-tenant). <span class="tag mock">🟡 Mocked</span></p>
+  <div class="grid">
+    <figure><img src="web/internal-overview.png"><figcaption>Overview<small>Both schools + metrics</small></figcaption></figure>
+    <figure><img src="web/internal-billing.png"><figcaption>Billing & Payments</figcaption></figure>
+    <figure><img src="web/internal-families.png"><figcaption>Families</figcaption></figure>
+    <figure><img src="web/internal-support.png"><figcaption>Support queue</figcaption></figure>
+    <figure><img src="web/internal-audit.png"><figcaption>Audit log</figcaption></figure>
+    <figure><img src="web/internal-settings.png"><figcaption>Settings</figcaption></figure>
+  </div>
+</section>
+
+<section id="parent">
+  <h2>Parent mobile app</h2>
+  <p class="desc">Sarah Mwangi following Leo & Maya. Feed · Growth · Inbox · School, Instagram-style child switching. <span class="tag ok">✅ Interactive</span> · onboarding <span class="tag mock">🟡 UI only</span></p>
+  <div class="grid phone">
+    <figure><img src="parent/01-welcome.png"><figcaption>1 · Welcome</figcaption></figure>
+    <figure><img src="parent/02-login.png"><figcaption>2 · Login (+255)</figcaption></figure>
+    <figure><img src="parent/03-otp.png"><figcaption>3 · OTP</figcaption></figure>
+    <figure><img src="parent/04-confirm-child.png"><figcaption>4 · Confirm children<small>Multi-select</small></figcaption></figure>
+    <figure><img src="parent/05-notifications.png"><figcaption>5 · Notifications</figcaption></figure>
+    <figure><img src="parent/06-trial.png"><figcaption>6 · Trial</figcaption></figure>
+    <figure><img src="parent/07-mobile-money.png"><figcaption>7 · Mobile money</figcaption></figure>
+    <figure><img src="parent/08-complete.png"><figcaption>8 · Complete</figcaption></figure>
+    <figure><img src="parent/10-feed-loaded.png"><figcaption>Feed — today's story</figcaption></figure>
+    <figure><img src="parent/11-story-view.png"><figcaption>Story viewer<small>4 slides, tap to advance</small></figcaption></figure>
+    <figure><img src="parent/12-growth-overview.png"><figcaption>Growth</figcaption></figure>
+    <figure><img src="parent/13-milestone-detail.png"><figcaption>Milestone detail</figcaption></figure>
+    <figure><img src="parent/14-inbox-home.png"><figcaption>Inbox</figcaption></figure>
+    <figure><img src="parent/15-message-thread.png"><figcaption>Message thread</figcaption></figure>
+    <figure><img src="parent/16-school-hub.png"><figcaption>School hub</figcaption></figure>
+    <figure><img src="parent/17-family-privacy.png"><figcaption>Family & privacy</figcaption></figure>
+    <figure><img src="parent/18-pickup-auth.png"><figcaption>Pickup authorisations</figcaption></figure>
+    <figure><img src="parent/19-child-switcher.png"><figcaption>Child switcher</figcaption></figure>
+    <figure><img src="parent/20-feed-maya.png"><figcaption>Maya's feed after switch<small>Whole-app re-render</small></figcaption></figure>
+  </div>
+</section>
+
+<section id="teacherapp">
+  <h2>Teacher mobile app</h2>
+  <p class="desc">Ms. Sarah's classroom capture tool. Today · Capture · Class · Inbox. <span class="tag ok">✅ Interactive</span></p>
+  <div class="grid phone">
+    <figure><img src="teacher/01-today.png"><figcaption>Today<small>Live metrics</small></figcaption></figure>
+    <figure><img src="teacher/02-capture.png"><figcaption>Capture<small>Saves to queue</small></figcaption></figure>
+    <figure><img src="teacher/03-class.png"><figcaption>Class<small>Tap-to-mark attendance</small></figcaption></figure>
+    <figure><img src="teacher/04-inbox.png"><figcaption>Inbox</figcaption></figure>
+    <figure><img src="teacher/05-inbox-thread.png"><figcaption>Thread</figcaption></figure>
+    <figure><img src="teacher/06-queue.png"><figcaption>Queue<small>Offline sync states</small></figcaption></figure>
+  </div>
+</section>
+
+<div id="lb"><img src=""></div>
+<script>
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach((img) => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lb.style.display = 'flex'; });
+  });
+  lb.addEventListener('click', () => { lb.style.display = 'none'; lbImg.src = ''; });
+</script>
+</body>
+</html>

@@ -1,10 +1,9 @@
 import { DashboardShell } from "../../components/dashboard-shell";
-import { internalNav } from "../../lib/mock-data";
 
 export default function InternalLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <DashboardShell
-      navItems={internalNav}
+      navRole="internal"
       roleLabel="Hatua internal admin"
       contextLabel="Billing support operations"
       internal
@@ -13,4 +12,3 @@ export default function InternalLayout({ children }: Readonly<{ children: React.
     </DashboardShell>
   );
 }
-

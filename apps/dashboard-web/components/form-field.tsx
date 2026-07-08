@@ -19,16 +19,16 @@ export function FormField({
 }: FormFieldProps) {
   return (
     <label className="block">
-      <span className="text-sm font-semibold text-[#14233D]">{label}</span>
+      <span className="text-[13px] font-semibold text-[#14233D]">{label}</span>
       <input
-        className="hatua-focus mt-2 w-full rounded-md border border-[#D9E4EA] bg-white px-3 py-2.5 text-sm text-[#14233D] placeholder:text-[#6B7C93]"
+        className="hatua-focus mt-1.5 w-full rounded-[var(--dashboard-control-radius)] border border-[#D9E4EA] bg-white px-3 py-2 text-[13px] text-[#14233D] placeholder:text-[#6B7C93]"
         name={name}
         type={type}
         placeholder={placeholder}
         required={required}
         defaultValue={defaultValue}
       />
-      {helper ? <span className="mt-1 block text-xs leading-5 text-[#4B5F7A]">{helper}</span> : null}
+      {helper ? <span className="mt-1 block text-[11.5px] leading-[1.4] text-[#4B5F7A]">{helper}</span> : null}
     </label>
   );
 }
@@ -43,9 +43,9 @@ interface SelectFieldProps {
 export function SelectField({ label, name, helper, options }: SelectFieldProps) {
   return (
     <label className="block">
-      <span className="text-sm font-semibold text-[#14233D]">{label}</span>
+      <span className="text-[13px] font-semibold text-[#14233D]">{label}</span>
       <select
-        className="hatua-focus mt-2 w-full rounded-md border border-[#D9E4EA] bg-white px-3 py-2.5 text-sm text-[#14233D]"
+        className="hatua-focus mt-1.5 w-full rounded-[var(--dashboard-control-radius)] border border-[#D9E4EA] bg-white px-3 py-2 text-[13px] text-[#14233D]"
         name={name}
         required
       >
@@ -55,7 +55,7 @@ export function SelectField({ label, name, helper, options }: SelectFieldProps) 
           </option>
         ))}
       </select>
-      {helper ? <span className="mt-1 block text-xs leading-5 text-[#4B5F7A]">{helper}</span> : null}
+      {helper ? <span className="mt-1 block text-[11.5px] leading-[1.4] text-[#4B5F7A]">{helper}</span> : null}
     </label>
   );
 }

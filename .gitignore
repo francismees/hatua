@@ -11,3 +11,9 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# Generated / local
+.vercel/
+apps/dashboard-web/public/parent-app/
+apps/dashboard-web/public/teacher-app/
+apps/dashboard-web/public/demo-media/

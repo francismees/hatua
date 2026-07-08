@@ -9,7 +9,7 @@ export default function TeacherPage() {
   const currentActivity = today.lessonActivities.find((activity) => activity.status === "current");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-4">
         <MetricCard label="Attendance" value={`${today.attendanceMarked}/${today.rosterCount}`} detail="Children marked today" icon={CheckCircle2} />
         <MetricCard label="Queued" value={today.queuedItems} detail="Waiting for hourly review" icon={Clock} />
@@ -17,28 +17,28 @@ export default function TeacherPage() {
         <MetricCard label="Class" value={today.rosterCount} detail={`${today.className} roster`} icon={Users} />
       </div>
 
-      <section className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
-        <div className="rounded-lg border border-[#D9E4EA] bg-white p-5 shadow-sm">
+      <section className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
+        <div className="rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white p-4 shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-[#14233D]">Current classroom moment</h2>
-              <p className="mt-1 text-sm text-[#4B5F7A]">Use lesson context to capture specific, parent-valuable observations.</p>
+              <h2 className="text-[15px] font-semibold text-[#14233D]">Current classroom moment</h2>
+              <p className="mt-1 text-[13px] text-[#4B5F7A]">Use lesson context to capture specific, parent-valuable observations.</p>
             </div>
             <StatusBadge tone="info">Teacher capture loop</StatusBadge>
           </div>
 
           {currentActivity ? (
-            <div className="mt-5 rounded-md bg-[#EEF5F8] p-5">
-              <div className="text-sm font-semibold text-[#3B93B0]">{currentActivity.time}</div>
-              <h3 className="mt-2 text-2xl font-semibold text-[#14233D]">{currentActivity.title}</h3>
-              <p className="mt-2 text-sm text-[#4B5F7A]">{currentActivity.focus}</p>
-              <p className="mt-4 rounded-md bg-white p-4 text-sm leading-6 text-[#14233D]">{currentActivity.capturePrompt}</p>
+            <div className="mt-5 rounded-[var(--dashboard-control-radius)] bg-[#EEF5F8] p-4">
+              <div className="text-[13px] font-semibold text-[#3B93B0]">{currentActivity.time}</div>
+              <h3 className="mt-2 text-[19px] font-semibold text-[#14233D]">{currentActivity.title}</h3>
+              <p className="mt-2 text-[13px] text-[#4B5F7A]">{currentActivity.focus}</p>
+              <p className="mt-4 rounded-[var(--dashboard-control-radius)] bg-white p-4 text-[13px] leading-6 text-[#14233D]">{currentActivity.capturePrompt}</p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                <Link href="/teacher/content" className="hatua-focus inline-flex items-center justify-center gap-2 rounded-md bg-[#1E3C72] px-4 py-2 text-sm font-semibold text-white">
+                <Link href="/teacher/content" className="hatua-focus inline-flex items-center justify-center gap-2 rounded-[var(--dashboard-control-radius)] bg-[#3B93B0] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#2D7691]">
                   <Camera className="h-4 w-4" />
                   Capture observation
                 </Link>
-                <Link href="/teacher/lesson-plans" className="hatua-focus inline-flex items-center justify-center gap-2 rounded-md border border-[#D9E4EA] bg-white px-4 py-2 text-sm font-semibold text-[#1E3C72]">
+                <Link href="/teacher/lesson-plans" className="hatua-focus inline-flex items-center justify-center gap-2 rounded-[var(--dashboard-control-radius)] border border-[#D9E4EA] bg-white px-4 py-2 text-[13px] font-semibold text-[#1E3C72]">
                   <BookOpen className="h-4 w-4" />
                   View lesson plan
                 </Link>
@@ -47,34 +47,34 @@ export default function TeacherPage() {
           ) : null}
         </div>
 
-        <div className="rounded-lg border border-[#D9E4EA] bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-[#14233D]">Publish tracks</h2>
+        <div className="rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white p-4 shadow-sm">
+          <h2 className="text-[15px] font-semibold text-[#14233D]">Publish tracks</h2>
           <div className="mt-4 space-y-3">
             {[
               ["Hourly queue", "Default parent Feed track for ordinary observations and work samples."],
               ["Publish now", "Celebratory moments that are safe and useful immediately."],
               ["Direct message", "Sensitive health, incident, or pickup updates. Not Feed content."]
             ].map(([title, body]) => (
-              <div key={title} className="rounded-md border border-[#D9E4EA] p-3">
-                <div className="text-sm font-semibold text-[#14233D]">{title}</div>
-                <p className="mt-1 text-sm leading-6 text-[#4B5F7A]">{body}</p>
+              <div key={title} className="rounded-[var(--dashboard-control-radius)] border border-[#D9E4EA] p-3">
+                <div className="text-[13px] font-semibold text-[#14233D]">{title}</div>
+                <p className="mt-1 text-[13px] leading-6 text-[#4B5F7A]">{body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="rounded-lg border border-[#D9E4EA] bg-white shadow-sm">
-        <div className="border-b border-[#D9E4EA] p-5">
-          <h2 className="text-lg font-semibold text-[#14233D]">Children needing balanced coverage</h2>
-          <p className="mt-1 text-sm text-[#4B5F7A]">Teachers should avoid one-child-heavy feeds and capture quiet progress too.</p>
+      <section className="rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white shadow-sm">
+        <div className="border-b border-[#D9E4EA] p-4">
+          <h2 className="text-[15px] font-semibold text-[#14233D]">Children needing balanced coverage</h2>
+          <p className="mt-1 text-[13px] text-[#4B5F7A]">Teachers should avoid one-child-heavy feeds and capture quiet progress too.</p>
         </div>
         <div className="divide-y divide-[#D9E4EA]">
           {today.roster.map((child) => (
-            <article key={child.id} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <article key={child.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="font-semibold text-[#14233D]">{child.name}</h3>
-                <p className="mt-1 text-sm text-[#4B5F7A]">{child.guardians.join(", ") || "Guardian invite pending"}</p>
+                <p className="mt-1 text-[13px] text-[#4B5F7A]">{child.guardians.join(", ") || "Guardian invite pending"}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <StatusBadge tone={child.attendance === "present" ? "success" : child.attendance === "late" ? "warning" : "neutral"}>

@@ -1,0 +1,164 @@
+{
+  "avatars/jemadel-guardian-sarah-mwangi": {
+    "file": "avatars/jemadel-guardian-sarah-mwangi.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "de37307f-a612-4a29-baac-45adb1f9b253",
+    "review_name": "P1_sarah_mwangi.png"
+  },
+  "avatars/jemadel-child-leo": {
+    "file": "avatars/jemadel-child-leo.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "5af92795-6f90-434c-967a-6e7ae63cd339",
+    "review_name": "P2_leo.png"
+  },
+  "avatars/jemadel-staff-sarah": {
+    "file": "avatars/jemadel-staff-sarah.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "8d10ff03-5470-41ff-96a0-e2530816bf08",
+    "review_name": "P3_ms_sarah.png"
+  },
+  "avatars/jemadel-staff-beatrice": {
+    "file": "avatars/jemadel-staff-beatrice.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "9c9c51c5-6ec6-4da3-a47f-dab9d69aac16",
+    "review_name": "P4_mrs_ndono.png"
+  },
+  "avatars/jemadel-child-maya": {
+    "file": "avatars/jemadel-child-maya.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "efa875cc-74e7-4ef9-a423-503a5162ae70",
+    "review_name": "P5_maya.png"
+  },
+  "avatars/jemadel-guardian-david": {
+    "file": "avatars/jemadel-guardian-david.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "c434b98e-e668-4d6d-876f-aa61801919e9",
+    "review_name": "P6_david.png"
+  },
+  "avatars/jemadel-guardian-fatuma": {
+    "file": "avatars/jemadel-guardian-fatuma.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "43739350-975e-4b83-bfb3-206d159a811a",
+    "review_name": "P7_fatuma.png"
+  },
+  "avatars/jemadel-child-amani": {
+    "file": "avatars/jemadel-child-amani.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "10dc6399-8cbf-40e5-b20c-97f59e4bf1db",
+    "review_name": "P8_amani.png"
+  },
+  "avatars/jemadel-child-zawadi": {
+    "file": "avatars/jemadel-child-zawadi.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "b0c3f1b5-1bf6-49c7-8154-be023743a47f",
+    "review_name": "P9_zawadi.png"
+  },
+  "avatars/jemadel-child-imani": {
+    "file": "avatars/jemadel-child-imani.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "ad380b36-786e-479a-9fff-fc3b81817c84",
+    "review_name": "P10_imani.png"
+  },
+  "avatars/jemadel-guardian-amina": {
+    "file": "avatars/jemadel-guardian-amina.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "0a8fa6c6-9ff6-4118-b6eb-13d07407c5ac",
+    "review_name": "P11_amina.png"
+  },
+  "avatars/jemadel-guardian-josephine": {
+    "file": "avatars/jemadel-guardian-josephine.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "0806c7b3-2f8e-4670-b43f-f2fe4921738d",
+    "review_name": "P12_josephine.png"
+  },
+  "avatars/jemadel-staff-neema": {
+    "file": "avatars/jemadel-staff-neema.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "614004c9-063c-4aa9-bb05-daa3b9c05df2",
+    "review_name": "P13_neema.png"
+  },
+  "avatars/jemadel-staff-peter": {
+    "file": "avatars/jemadel-staff-peter.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "94f7b911-29bc-40db-8a61-3d5237beed09",
+    "review_name": "P14_peter.png"
+  },
+  "avatars/jemadel-child-baraka": {
+    "file": "avatars/jemadel-child-baraka.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "88a90ada-c662-4140-94c1-6b9183e1b11e",
+    "review_name": "P15_baraka.png"
+  },
+  "child-objects/jemadel-obj-leo-tower/slide-01": {
+    "file": "child-objects/jemadel-obj-leo-tower/slide-01.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "c766d58f-cce6-4f6a-866c-e8f980674f9d",
+    "review_name": "S1a_tower_start.png"
+  },
+  "child-objects/jemadel-obj-leo-tower/slide-02": {
+    "file": "child-objects/jemadel-obj-leo-tower/slide-02.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "e9b18f80-7439-40db-be2b-dbd4cf9e034d",
+    "review_name": "S1b_tower_focus.png"
+  },
+  "child-objects/jemadel-obj-leo-tower/slide-03": {
+    "file": "child-objects/jemadel-obj-leo-tower/slide-03.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "08980548-3d4e-4ebf-9858-015aaf521211",
+    "review_name": "S1c_tower_stands.png"
+  },
+  "child-objects/jemadel-obj-leo-tower/slide-04": {
+    "file": "child-objects/jemadel-obj-leo-tower/slide-04.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "284eaae5-1afa-492f-abc0-f050ea29f8c5",
+    "review_name": "S1d_tower_proud.png"
+  },
+  "child-objects/jemadel-obj-leo-tower/cover": {
+    "file": "child-objects/jemadel-obj-leo-tower/cover.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "b3b1c2f4-d415-4941-a818-f6b67a52016a",
+    "review_name": "S1e_tower_hero.png"
+  },
+  "child-objects/jemadel-obj-leo-garden/cover": {
+    "file": "child-objects/jemadel-obj-leo-garden/cover.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "d192d6b9-45f0-40f8-9e3c-f551e2bdaeb8",
+    "review_name": "S2_garden.png"
+  },
+  "child-objects/jemadel-obj-circle-time/cover": {
+    "file": "child-objects/jemadel-obj-circle-time/cover.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "db14586a-4ed9-4708-8215-0b40859ad656",
+    "review_name": "S3_circle_time.png"
+  },
+  "child-objects/jemadel-obj-blocks-corner/cover": {
+    "file": "child-objects/jemadel-obj-blocks-corner/cover.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "46d20801-6561-4393-9a01-99f30747ccff",
+    "review_name": "S4_blocks_corner.png"
+  },
+  "child-objects/jemadel-obj-letter-tracing/cover": {
+    "file": "child-objects/jemadel-obj-letter-tracing/cover.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "964789cd-3b2b-42c3-9b58-4c583b1418f6",
+    "review_name": "S5_letter_tracing.png"
+  },
+  "child-objects/jemadel-obj-amani-painting/cover": {
+    "file": "child-objects/jemadel-obj-amani-painting/cover.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "6cca6b66-f19d-453b-9b53-0a27affceeda",
+    "review_name": "S6_painting.png"
+  },
+  "schools/school-jemadel/entrance": {
+    "file": "schools/school-jemadel/entrance.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "2333889f-00fd-4543-af25-0476e0e761e7",
+    "review_name": "E1_entrance.png"
+  },
+  "schools/school-jemadel/classroom": {
+    "file": "schools/school-jemadel/classroom.png",
+    "generated_by": "nano_banana_2_lite",
+    "job_id": "14b9ad78-4c4d-46a8-abf2-84a822e52bc1",
+    "review_name": "E2_classroom.png"
+  }
+}

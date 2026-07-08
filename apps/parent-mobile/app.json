@@ -6,7 +6,9 @@
     "orientation": "portrait",
     "scheme": "hatua-parent",
     "userInterfaceStyle": "light",
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false
     },
@@ -14,6 +16,16 @@
       "adaptiveIcon": {
         "backgroundColor": "#1E3C72"
       }
+    },
+    "plugins": [
+      "expo-font"
+    ],
+    "experiments": {
+      "baseUrl": "/parent-app"
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro"
     }
   }
 }

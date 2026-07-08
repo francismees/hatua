@@ -2,6 +2,7 @@
   "name": "@hatua/teacher-mobile",
   "private": true,
   "version": "0.1.0",
+  "main": "index.ts",
   "description": "Expo React Native teacher capture app for classroom content, queue review, pickup, and parent messaging.",
   "scripts": {
     "start": "expo start",
@@ -10,8 +11,18 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@expo-google-fonts/poppins": "^0.4.1",
+    "@hatua/demo-data": "*",
+    "@hatua/mobile-ui": "*",
     "expo": "^56.0.8",
+    "expo-font": "~56.0.7",
+    "expo-linear-gradient": "~56.0.4",
+    "lucide-react-native": "^1.23.0",
     "react": "^19.2.6",
-    "react-native": "^0.85.3"
+    "react-dom": "^19.2.6",
+    "react-native": "^0.85.3",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-svg": "15.15.4",
+    "react-native-web": "^0.21.2"
   }
 }
