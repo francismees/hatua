@@ -1,4 +1,4 @@
-// Feed tab — Home (loaded/empty/loading/offline) + Story View, ported from screens-feed.jsx
+// Feed tab, Home (loaded/empty/loading/offline) + Story View, ported from screens-feed.jsx
 
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -25,7 +25,7 @@ import { demoMedia } from "@hatua/mobile-ui";
 import { useParentApp } from "../child-context";
 import { ScheduleStrip, LiveStories, HomeworkCard, ClassGalleryEntry } from "./feed-extras";
 
-// ─── Feed home — loaded ───────────────────────────────────────────────────────
+// ─── Feed home, loaded ───────────────────────────────────────────────────────
 function FeedHomeLoaded({ nav }: { nav: Nav }) {
   const app = useParentApp();
   const insets = useSafeAreaInsets();
@@ -122,7 +122,7 @@ function FeedHomeLoaded({ nav }: { nav: Nav }) {
   );
 }
 
-// ─── Feed home — empty ────────────────────────────────────────────────────────
+// ─── Feed home, empty ────────────────────────────────────────────────────────
 function FeedHomeEmpty({ nav }: { nav: Nav }) {
   const app = useParentApp();
   const insets = useSafeAreaInsets();
@@ -188,7 +188,7 @@ function FeedHomeEmpty({ nav }: { nav: Nav }) {
   );
 }
 
-// ─── Feed home — loading ──────────────────────────────────────────────────────
+// ─── Feed home, loading ──────────────────────────────────────────────────────
 function FeedHomeLoading({ nav }: { nav: Nav }) {
   const app = useParentApp();
   const insets = useSafeAreaInsets();
@@ -225,7 +225,7 @@ function FeedHomeLoading({ nav }: { nav: Nav }) {
   );
 }
 
-// ─── Feed home — offline ──────────────────────────────────────────────────────
+// ─── Feed home, offline ──────────────────────────────────────────────────────
 function FeedHomeOffline({ nav }: { nav: Nav }) {
   const app = useParentApp();
   const insets = useSafeAreaInsets();
@@ -246,7 +246,7 @@ function FeedHomeOffline({ nav }: { nav: Nav }) {
         </View>
       </View>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 14, paddingBottom: 24 }}>
-        <Text style={styles.kicker}>CACHED — YESTERDAY</Text>
+        <Text style={styles.kicker}>CACHED, YESTERDAY</Text>
         <Card>
           <NurseryPhoto type="outdoor" height={180} showLabel={false} source={demoMedia("child-objects/jemadel-obj-leo-garden/cover")} />
           <View style={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 }}>

@@ -1,4 +1,4 @@
-// Parent-app chrome — shared design system bound to the parent tab set.
+// Parent-app chrome, shared design system bound to the parent tab set.
 
 import type { ReactNode } from "react";
 import { Home, Images, Inbox, School, Sprout } from "lucide-react-native";

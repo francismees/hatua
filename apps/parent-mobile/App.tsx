@@ -1,4 +1,4 @@
-// Hatua Parent App — root state machine, ported from the design prototype (app.jsx)
+// Hatua Parent App, root state machine, ported from the design prototype (app.jsx)
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { StatusBar, View } from "react-native";

@@ -1,4 +1,4 @@
-// @hatua/mobile-ui — shared design system for the Hatua mobile apps (parent + teacher).
+// @hatua/mobile-ui, shared design system for the Hatua mobile apps (parent + teacher).
 
 export * from "./theme";
 export * from "./ui";

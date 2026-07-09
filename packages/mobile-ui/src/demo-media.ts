@@ -1,4 +1,4 @@
-// Demo media resolver — bundles the canonical @hatua/demo-data assets into the
+// Demo media resolver, bundles the canonical @hatua/demo-data assets into the
 // mobile apps. Keys mirror the future Supabase Storage layout (see demo-data/ASSETS.md),
 // so swapping this for a storage-URL resolver later changes no screen code.
 

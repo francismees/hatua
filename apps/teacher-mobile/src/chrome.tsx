@@ -1,4 +1,4 @@
-// Teacher-app chrome — shared design system bound to the five-point teacher tab set.
+// Teacher-app chrome, shared design system bound to the five-point teacher tab set.
 // Inbox is no longer a bottom tab: it is a persistent floating button (see App.tsx).
 
 import type { ReactNode } from "react";

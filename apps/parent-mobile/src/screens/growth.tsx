@@ -1,4 +1,4 @@
-// Growth tab — Overview, Milestone Detail, Dev Area Detail, All Milestones (screens-growth.jsx)
+// Growth tab, Overview, Milestone Detail, Dev Area Detail, All Milestones (screens-growth.jsx)
 
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

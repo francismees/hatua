@@ -1,4 +1,4 @@
-// Hatua Parent App design tokens — ported from the design prototype (icons-base.jsx)
+// Hatua Parent App design tokens, ported from the design prototype (icons-base.jsx)
 
 export const HT = {
   primary: "#1E3C72",

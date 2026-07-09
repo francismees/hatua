@@ -1,4 +1,4 @@
-// App navigation state machine — mirrors the design prototype's app.jsx
+// App navigation state machine, mirrors the design prototype's app.jsx
 
 export type Tab = "feed" | "growth" | "gallery" | "inbox" | "school";
 export type FeedScreen = "home" | "story";

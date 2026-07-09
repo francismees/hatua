@@ -1,4 +1,4 @@
-// Capture tab — new observation flow: children, kind, note, publish track, save to queue.
+// Capture tab, new observation flow: children, kind, note, publish track, save to queue.
 
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";

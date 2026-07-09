@@ -1,4 +1,4 @@
-// Hatua Teacher App — Ms. Sarah's capture tool for the Sunflowers class at Jemadel Cuddles.
+// Hatua Teacher App, Ms. Sarah's capture tool for the Sunflowers class at Jemadel Cuddles.
 
 import { useMemo, useState } from "react";
 import { Pressable, StatusBar, StyleSheet, Text, View } from "react-native";

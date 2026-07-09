@@ -1,4 +1,4 @@
-// Active-child context — lets every screen read the currently selected child's view
+// Active-child context, lets every screen read the currently selected child's view
 // of the app (Instagram-style profile switching between siblings).
 
 import { createContext, useContext } from "react";

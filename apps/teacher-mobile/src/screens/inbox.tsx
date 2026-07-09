@@ -1,4 +1,4 @@
-// Inbox tab — guardian threads and a thread view (teacher side of the parent app's thread).
+// Inbox tab, guardian threads and a thread view (teacher side of the parent app's thread).
 
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";

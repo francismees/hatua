@@ -51,7 +51,7 @@ export function Avatar({
   );
 }
 
-// ─── Chip (category pill — Tertiary fill + navy text) ─────────────────────────
+// ─── Chip (category pill, Tertiary fill + navy text) ─────────────────────────
 export type ChipVariant = "tertiary" | "secondary" | "primary" | "success" | "warning" | "danger";
 
 const CHIP_VARIANTS: Record<ChipVariant, { bg: string; color: string }> = {

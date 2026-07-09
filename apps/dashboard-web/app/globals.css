@@ -16,7 +16,7 @@
   --danger: #b42318;
   --radius: 8px;
 
-  /* Dashboard shell — semantic layout tokens */
+  /* Dashboard shell, semantic layout tokens */
   --dashboard-canvas: var(--surface-subtle);
   --dashboard-sidebar-width: 236px;
   --dashboard-shell-gap: 10px;
@@ -28,7 +28,7 @@
   --dashboard-page-padding-x: 14px;
   --dashboard-page-padding-y: 20px;
 
-  /* Density tokens — global type + component scale (see docs: ~25% perceptual reduction) */
+  /* Density tokens, global type + component scale (see docs: ~25% perceptual reduction) */
   --dashboard-font-page-title: 21px;
   --dashboard-font-section-title: 16px;
   --dashboard-font-card-title: 13.5px;
@@ -78,7 +78,7 @@ body {
 }
 
 /* Element resets live in the base layer so Tailwind utilities (e.g. text-white on
-   Link CTAs) always win — un-layered rules would silently override them. */
+   Link CTAs) always win, un-layered rules would silently override them. */
 @layer base {
   a {
     color: inherit;

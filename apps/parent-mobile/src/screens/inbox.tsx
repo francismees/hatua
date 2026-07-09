@@ -1,4 +1,4 @@
-// Inbox tab — Home, Message Thread, Notification Detail, Incident Report, Empty (screens-inbox.jsx)
+// Inbox tab, Home, Message Thread, Notification Detail, Incident Report, Empty (screens-inbox.jsx)
 
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
@@ -261,7 +261,7 @@ function MessageThread({ nav }: { nav: Nav }) {
   );
 }
 
-// ─── Notification (announcement) detail — shared with School tab ─────────────
+// ─── Notification (announcement) detail, shared with School tab ─────────────
 export function NotificationDetail({ nav, backTo }: { nav: Nav; backTo: () => void }) {
   const app = useParentApp();
   const insets = useSafeAreaInsets();
@@ -325,7 +325,7 @@ function IncidentReport({ nav }: { nav: Nav }) {
           <AlertTriangle size={22} color={HT.danger} style={{ marginTop: 2 }} />
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: FONT.bold, fontSize: 16, color: HT.danger }}>
-              Minor incident — acknowledgement required
+              Minor incident, acknowledgement required
             </Text>
             <Text style={{ fontFamily: FONT.regular, fontSize: 13, color: HT.text2, marginTop: 4 }}>
               {app.inbox.incident.reportedAt}
@@ -369,7 +369,7 @@ function IncidentReport({ nav }: { nav: Nav }) {
           <View style={styles.ackConfirm}>
             <CheckCircle size={20} color={HT.success} />
             <Text style={{ fontFamily: FONT.semibold, fontSize: 14, color: HT.success }}>
-              Acknowledged — recorded for safeguarding
+              Acknowledged, recorded for safeguarding
             </Text>
           </View>
         )}

@@ -1,4 +1,4 @@
-// Onboarding — all 8 screens, ported from the design prototype (onboarding.jsx)
+// Onboarding, all 8 screens, ported from the design prototype (onboarding.jsx)
 
 import { useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
@@ -245,7 +245,7 @@ function OTPScreen({ nav }: { nav: Nav }) {
 
 // ─── 4. Confirm child ─────────────────────────────────────────────────────────
 function ConfirmChildScreen({ nav }: { nav: Nav }) {
-  // Multi-select — a parent confirms every child linked to their family in one step.
+  // Multi-select, a parent confirms every child linked to their family in one step.
   const [selected, setSelected] = useState<number[]>(app.siblings.map((_, i) => i));
   const toggle = (i: number) =>
     setSelected((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]));
@@ -274,7 +274,7 @@ function ConfirmChildScreen({ nav }: { nav: Nav }) {
             <Text style={styles.h1Dark}>Hello, Sarah</Text>
             <Text style={styles.subDark}>
               We found {app.siblings.length} children linked to your family at Jemadel Cuddles. Confirm the profiles
-              you'd like to follow — you can switch between them anytime.
+              you'd like to follow, you can switch between them anytime.
             </Text>
           </View>
           <View style={{ gap: 10 }}>
@@ -434,7 +434,7 @@ function TrialScreen({ nav }: { nav: Nav }) {
     "Leo's daily stories and photos",
     "Growth milestone tracking",
     "Direct teacher messaging",
-    "Family sharing — up to 4 guardians",
+    "Family sharing, up to 4 guardians",
     "Pickup authorisation controls"
   ];
   return (
@@ -463,7 +463,7 @@ function TrialScreen({ nav }: { nav: Nav }) {
           </View>
           <GlassCard style={{ paddingHorizontal: 16, paddingVertical: 14, borderRadius: 14 }}>
             <Text style={{ fontFamily: FONT.regular, fontSize: 13, color: "rgba(255,255,255,0.65)", lineHeight: 19 }}>
-              This is your Hatua subscription — separate from school fees, which are paid directly to Jemadel Cuddles.
+              This is your Hatua subscription, separate from school fees, which are paid directly to Jemadel Cuddles.
             </Text>
           </GlassCard>
         </View>
@@ -571,7 +571,7 @@ function MobileMoneyScreen({ nav }: { nav: Nav }) {
 // ─── 8. Complete ──────────────────────────────────────────────────────────────
 function CompleteScreen({ nav }: { nav: Nav }) {
   const nextItems = [
-    "Teachers usually post after morning snack — around 10:30 AM",
+    "Teachers usually post after morning snack, around 10:30 AM",
     "You'll get a notification the moment Leo's day begins",
     "Your 30-day free trial is active"
   ];

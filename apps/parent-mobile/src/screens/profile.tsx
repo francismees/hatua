@@ -1,4 +1,4 @@
-// Profile sheet, Billing, Settings — ported from screens-profile.jsx
+// Profile sheet, Billing, Settings, ported from screens-profile.jsx
 
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
@@ -65,7 +65,7 @@ export function ProfileSheet({ nav }: { nav: Nav }) {
             <View style={{ flexDirection: "row", marginTop: 6 }}>
               <View style={styles.trialPill}>
                 <Clock size={12} color={HT.primary} />
-                <Text style={{ fontFamily: FONT.semibold, fontSize: 11, color: HT.primary }}>{`Trial — ${app.subscription.trialDaysLeft} days left`}</Text>
+                <Text style={{ fontFamily: FONT.semibold, fontSize: 11, color: HT.primary }}>{`Trial, ${app.subscription.trialDaysLeft} days left`}</Text>
               </View>
             </View>
           </View>

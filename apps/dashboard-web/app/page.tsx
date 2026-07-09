@@ -28,13 +28,13 @@ const mobileApps = [
   {
     href: "/parent-app/",
     title: "Parent App",
-    description: "Sarah Mwangi following Leo's day — Feed, Growth, Inbox, School",
+    description: "Sarah Mwangi following Leo's day, Feed, Growth, Inbox, School",
     icon: Smartphone
   },
   {
     href: "/teacher-app/",
     title: "Teacher App",
-    description: "Ms. Sarah's classroom capture tool — Today, Capture, Class, Inbox",
+    description: "Ms. Sarah's classroom capture tool, Today, Capture, Class, Inbox",
     icon: GraduationCap
   }
 ];
@@ -56,7 +56,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-4 text-lg leading-8 text-[#4B5F7A]">
               Explore all five Hatua experiences around Jemadel Cuddles nursery. What the teacher captures is exactly
-              what the parent sees and what the director oversees — one consistent world across web and mobile.
+              what the parent sees and what the director oversees, one consistent world across web and mobile.
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export default function HomePage() {
           </div>
 
           <p className="mt-8 text-sm text-[#6B7A93]">
-            Demo data only — no real families, children, or payments. Bumblebees Nursery appears as a second school on
+            Demo data only, no real families, children, or payments. Bumblebees Nursery appears as a second school on
             the internal surface.
           </p>
         </section>

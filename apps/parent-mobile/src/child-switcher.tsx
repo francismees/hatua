@@ -1,4 +1,4 @@
-// Child switcher — Instagram-style bottom sheet for flipping between sibling profiles.
+// Child switcher, Instagram-style bottom sheet for flipping between sibling profiles.
 
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

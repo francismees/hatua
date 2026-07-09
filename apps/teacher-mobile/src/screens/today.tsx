@@ -1,4 +1,4 @@
-// Today tab — class pulse: metrics, current activity capture prompt, day plan, queue.
+// Today tab, class pulse: metrics, current activity capture prompt, day plan, queue.
 
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -55,7 +55,7 @@ function TodayHome({ nav, store }: { nav: TeacherNav; store: TeacherStore }) {
             </Card>
           ))}
         </View>
-        {/* Current activity — capture prompt */}
+        {/* Current activity, capture prompt */}
         <Text style={styles.sectionTitle}>Happening now</Text>
         <View style={[{ borderRadius: 22, overflow: "hidden", marginBottom: 20 }]}>
           <LinearGradient colors={[...GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 20 }}>

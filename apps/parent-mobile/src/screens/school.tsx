@@ -1,4 +1,4 @@
-// School tab — Hub, Announcements, Schedule, Pickup, Family & Privacy, Guardian Invite, Audit (screens-school.jsx)
+// School tab, Hub, Announcements, Schedule, Pickup, Family & Privacy, Guardian Invite, Audit (screens-school.jsx)
 
 import { useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -335,7 +335,7 @@ function PickupRequest({ nav }: { nav: Nav }) {
             </Btn>
             <Btn variant="danger">
               <X size={18} color="#fff" />
-              <Text style={{ fontFamily: FONT.semibold, fontSize: 16, color: "#fff" }}>Deny — contact school</Text>
+              <Text style={{ fontFamily: FONT.semibold, fontSize: 16, color: "#fff" }}>Deny, contact school</Text>
             </Btn>
           </View>
         ) : (
