@@ -1,5 +1,6 @@
 import { BarChart3, BookOpen, MessageSquare } from "lucide-react";
 import { MetricCard } from "../../../components/metric-card";
+import { ReportComposer } from "../../../components/teacher/report-composer";
 import { teacherReports } from "../../../lib/operations-data";
 
 export default function TeacherReportsPage() {
@@ -10,6 +11,9 @@ export default function TeacherReportsPage() {
           <MetricCard key={item.label} label={item.label} value={item.value} detail={item.detail} icon={index === 0 ? BookOpen : index === 1 ? BarChart3 : MessageSquare} />
         ))}
       </div>
+
+      <ReportComposer />
+
       <section className="rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white p-4 shadow-sm">
         <h2 className="text-[15px] font-semibold text-[#14233D]">Development category mix</h2>
         <div className="mt-4 space-y-3">

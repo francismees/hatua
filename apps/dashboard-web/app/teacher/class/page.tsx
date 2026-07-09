@@ -1,8 +1,10 @@
 import { CheckCircle2, Clock, UserCheck, Users } from "lucide-react";
 import { MetricCard } from "../../../components/metric-card";
 import { StatusBadge } from "../../../components/status-badge";
+import { AttendanceGrid } from "../../../components/teacher/attendance-grid";
 import { getTeacherRoster } from "../../../lib/teacher-data";
 import { markAttendanceAction } from "../actions";
+import { getAttendanceWeek } from "@hatua/demo-data";
 
 export default function TeacherClassPage() {
   const roster = getTeacherRoster();
@@ -55,6 +57,8 @@ export default function TeacherClassPage() {
           ))}
         </div>
       </section>
+
+      <AttendanceGrid week={getAttendanceWeek()} />
     </div>
   );
 }

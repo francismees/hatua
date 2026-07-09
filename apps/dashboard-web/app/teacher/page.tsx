@@ -1,15 +1,34 @@
 import Link from "next/link";
-import { BookOpen, Camera, CheckCircle2, Clock, Send, Users } from "lucide-react";
+import { ArrowRight, BookOpen, Camera, CheckCircle2, Clock, Send, Users } from "lucide-react";
 import { MetricCard } from "../../components/metric-card";
 import { StatusBadge } from "../../components/status-badge";
 import { getTeacherToday } from "../../lib/teacher-data";
+import { getTeacherActionItems } from "@hatua/demo-data";
 
 export default function TeacherPage() {
   const today = getTeacherToday();
   const currentActivity = today.lessonActivities.find((activity) => activity.status === "current");
+  const actionItems = getTeacherActionItems();
 
   return (
     <div className="space-y-4">
+      {/* Open action items */}
+      <div className="grid gap-3 sm:grid-cols-3">
+        {actionItems.map((a) => (
+          <Link
+            key={a.label}
+            href={a.href}
+            className="hatua-focus flex items-center justify-between rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white p-3 shadow-sm transition hover:border-[#3B93B0]"
+          >
+            <span className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEF5F8] text-[13px] font-bold text-[#3B93B0]">{a.count}</span>
+              <span className="text-[13px] font-semibold text-[#14233D]">{a.label}</span>
+            </span>
+            <ArrowRight size={15} className="text-[#4B5F7A]" />
+          </Link>
+        ))}
+      </div>
+
       <div className="grid gap-4 md:grid-cols-4">
         <MetricCard label="Attendance" value={`${today.attendanceMarked}/${today.rosterCount}`} detail="Children marked today" icon={CheckCircle2} />
         <MetricCard label="Queued" value={today.queuedItems} detail="Waiting for hourly review" icon={Clock} />

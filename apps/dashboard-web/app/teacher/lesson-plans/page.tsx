@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { Camera, CheckCircle2, Clock } from "lucide-react";
 import { StatusBadge } from "../../../components/status-badge";
+import { LessonPlanner } from "../../../components/teacher/lesson-planner";
 import { getTeacherLessonActivities } from "../../../lib/teacher-data";
+import { getLessonWeek, getLessonTemplates, getTeacherHomework } from "@hatua/demo-data";
 
 export default function TeacherLessonPlansPage() {
   const activities = getTeacherLessonActivities();
 
   return (
     <div className="space-y-4">
+      <LessonPlanner week={getLessonWeek()} templates={getLessonTemplates()} homework={getTeacherHomework()} />
       <section className="rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white shadow-sm">
         <div className="flex flex-col gap-3 border-b border-[#D9E4EA] p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>

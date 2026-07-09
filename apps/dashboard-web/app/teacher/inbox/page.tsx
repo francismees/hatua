@@ -1,6 +1,7 @@
 import { Inbox, MessageSquare } from "lucide-react";
 import { MetricCard } from "../../../components/metric-card";
 import { StatusBadge } from "../../../components/status-badge";
+import { MessageComposer } from "../../../components/teacher/message-composer";
 import { teacherInbox } from "../../../lib/operations-data";
 
 export default function TeacherInboxPage() {
@@ -12,6 +13,9 @@ export default function TeacherInboxPage() {
         <MetricCard label="Threads" value={teacherInbox.threads.length} detail="Family and school conversations" icon={Inbox} />
         <MetricCard label="Unread" value={unread} detail="Needs teacher response" icon={MessageSquare} />
       </div>
+
+      <MessageComposer />
+
       <section className="rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white shadow-sm">
         <div className="border-b border-[#D9E4EA] p-4">
           <h2 className="text-[15px] font-semibold text-[#14233D]">Parent messages</h2>

@@ -1,13 +1,16 @@
 import { Send, ShieldAlert } from "lucide-react";
 import { StatusBadge } from "../../../components/status-badge";
+import { ContentArchive } from "../../../components/teacher/content-archive";
 import { captureObservationAction } from "../actions";
 import { getTeacherQueue, getTeacherRoster } from "../../../lib/teacher-data";
+import { getContentArchive } from "@hatua/demo-data";
 
 export default function TeacherContentPage() {
   const roster = getTeacherRoster();
   const queue = getTeacherQueue();
 
   return (
+    <div className="space-y-4">
     <div className="grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
       <section className="rounded-[var(--dashboard-card-radius)] border border-[#D9E4EA] bg-white shadow-sm">
         <div className="border-b border-[#D9E4EA] p-4">
@@ -98,6 +101,8 @@ export default function TeacherContentPage() {
           Director read access is disclosed for safeguarding and school operations.
         </div>
       </section>
+    </div>
+    <ContentArchive items={getContentArchive()} />
     </div>
   );
 }
